@@ -5,7 +5,8 @@
 # CutWord · 剪字
 
 **像删 Word 文档一样剪口播视频**  
-纯原生 Swift 6 打造 · 安装包仅 **2.2 MB** · 0 Python · 0 模型下载 · 0 API Key · 100% 本地离线
+纯原生 Swift 6 打造 · 安装包仅 **2.2 MB** · 0 Python · 0 模型下载 · 0 API Key · 100% 本地离线  
+作者 / Maintainer：**贺洋 (Yang He)** · Personal GitHub: [@a3152557994-ship-it](https://github.com/a3152557994-ship-it) · Apple App Store Developer: **Yang He**
 
 [![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
@@ -152,7 +153,7 @@ CutWord (Pure Swift 6.2 · Zero External Dependencies)
 - **macOS / iOS 原生音视频与 AI Agent 工具定制开发**：基于 Swift / Apple Silicon 本地模型或混合云工作流的专属商业软件研发；
 - **产品推广合作与开源赞助**。
 
-📬 **直联邮箱**：`a3152557994@gmail.com`（邮件标题请注明「CutWord 合作」，24 小时内必回） · 💬 也可直接在 [GitHub Discussions](https://github.com/wang-builds/cutword/discussions) 留言交流。
+📬 **作者与直联邮箱**：**贺洋 (Yang He)** · `a3152557994@gmail.com` / `3152557994@qq.com`（邮件标题请注明「CutWord 交流/合作」，24 小时内必回） · 💬 也可直接在 [GitHub Discussions](https://github.com/wang-builds/cutword/discussions) 留言交流。
 
 ---
 
