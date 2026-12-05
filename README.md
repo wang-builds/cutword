@@ -4,8 +4,9 @@
 
 # CutWord · 剪字
 
-**像删 Word 文档一样剪口播视频**  
-纯原生 Swift 6 打造 · 安装包仅 **2.2 MB** · 0 Python · 0 模型下载 · 0 API Key · 100% 本地离线  
+**录完口播全是停顿冷场、「嗯/啊/那个」口癖和说错重来的 NG 废句？不用开剪辑会员，也不用装 3 GB 的 Python + Whisper 环境——双击这个仅 `2.2 MB` 的 macOS 原生小工具，断网本地一秒切掉废片、删字即成片。**  
+*Cut awkward silences, filler words ("um/uh"), and repeated bad takes from talking-head videos in seconds — 100% offline on Apple Silicon in a **2.2 MB** native Swift app (zero cloud subscriptions, zero paywalled captions, zero 3 GB Whisper downloads).*
+
 作者 / Maintainer：**贺洋 (Yang He)** · Personal GitHub: [@a3152557994-ship-it](https://github.com/a3152557994-ship-it) · Apple App Store Developer: **Yang He**
 
 [![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
@@ -17,6 +18,12 @@
 [**简体中文**](README.md) · [**English**](README.en.md) · [**下载 macOS 安装包 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
 
 </div>
+
+- **✂️ 毫秒级自动剪气口 (`16kHz` Silence Trim)**：自动切除 `≥0.45s` 冷场静音，保留 `120ms` 自然呼吸留白并加 `8ms` 音频淡入淡出，彻底消除硬切爆音。
+- **🔁 NG 重录废句与口癖自动剔除 (Retake & Filler Removal)**：同音感知自动划除「说错重来」的前遍废句与 `嗯 / 啊 / 那个 / 就是说 / um / uh` 口癖水词。
+- **📝 删字即剪片 + 零渲染实时预览 (Click-to-Cut Transcript)**：左键点任意字词秒切保留/剔除并实时跳接预览，右键直接修正同音错别字。
+- **🎬 三路零门槛导出 (`MP4` / `.srt` / `FCPXML`)**：一键直出卡拉 OK 高亮字幕成片、校准 `.srt`（0 元拖入免费版剪映/PR/达芬奇）或无损 `FCPXML v1.10` 时间轴。
+- **⚡ 2.2 MB 纯原生离线 + CLI 自动化**：直接调用 Apple Silicon 系统内置神经网络引擎（0 Python / 0 API Key），自带 `cutword auto` 命令行与 AI Agent Skill。
 
 ---
 

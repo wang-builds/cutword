@@ -4,8 +4,8 @@
 
 # CutWord (剪字)
 
-**Edit talking-head videos like a Word document — natively on Apple Silicon.**  
-Pure Swift 6 · **2.2 MB** `.dmg` · Zero Python · Zero 2GB Whisper Downloads · Zero API Keys · 100% Offline
+**Recording a 3-minute talking-head video shouldn't mean 40 minutes of manually cutting awkward silences, "um/uh" fillers, and repeated bad takes — or paying monthly cloud subscriptions just to export captions.**  
+CutWord cleans and edits spoken video like a text document, **100% offline on Apple Silicon in a 2.2 MB native Swift 6 app** (zero Python, zero 3 GB Whisper downloads, zero API keys).
 
 [![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
@@ -15,6 +15,12 @@ Pure Swift 6 · **2.2 MB** `.dmg` · Zero Python · Zero 2GB Whisper Downloads �
 [**简体中文**](README.md) · [**English**](README.en.md) · [**Download `.dmg` (2.2 MB)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
 
 </div>
+
+- **16kHz Acoustic Silence Trimming** — Automatically cuts dead air (`≥ 0.45s`) while keeping `120ms` natural breath padding and `8ms` click-free audio crossfades.
+- **Automatic Bad-Take & Filler Removal** — Detects aborted retakes and filler words (`um`, `uh`, `嗯`, `啊`, `那个`), keeping only your clean final take.
+- **Click Words to Cut Video Instantly** — Left-click any word to toggle cut/keep with zero-render `AVMutableComposition` preview; right-click to fix typos.
+- **3 Zero-Paywall Export Formats** — Export burned-in karaoke MP4 (`VideoToolbox`), clean MP4 + calibrated `.srt` (for CapCut/Premiere/Resolve), or lossless `FCPXML v1.10`.
+- **2.2 MB Native Bundle + CLI & Agent Skill** — Powered by macOS's built-in Apple Neural Engine, complete with `cutword auto` CLI and [`SKILL.md`](skills/cutword/SKILL.md) for AI coding agents.
 
 ---
 
