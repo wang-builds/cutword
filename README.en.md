@@ -4,8 +4,9 @@
 
 # CutWord (剪字)
 
-**Recording a 3-minute talking-head video shouldn't mean 40 minutes of manually cutting awkward silences, "um/uh" fillers, and repeated bad takes — or paying monthly cloud subscriptions just to export captions.**  
-CutWord cleans and edits spoken video like a text document, **100% offline on Apple Silicon in a 2.2 MB native Swift 6 app** (zero Python, zero 3 GB Whisper downloads, zero API keys).
+**Edit a spoken video by editing its transcript.** Review retakes and pauses on your Mac, then hand off a rough cut with subtitles timed to the new edit.
+
+Processing runs on Apple Silicon. First use may require downloading a system speech model.
 
 [![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
@@ -15,6 +16,10 @@ CutWord cleans and edits spoken video like a text document, **100% offline on Ap
 [**简体中文**](README.md) · [**English**](README.en.md) · [**Download `.dmg` (2.2 MB)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
 
 </div>
+
+**See the cut** · Our built-in synthetic Mandarin clip went from 22.5 to 13.2 seconds with six subtitle cues. [Inspect the edit](docs/sample/README.md) · [Read the SRT](docs/sample/cut.srt)
+
+**For teams** · [Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range). Tell me what slows you down and what file your editor needs. No footage needed for the first email. [Pilot checklist](docs/sample/pilot.md)
 
 - **16kHz Acoustic Silence Trimming** — Automatically cuts dead air (`≥ 0.45s`) while keeping `120ms` natural breath padding and `8ms` click-free audio crossfades.
 - **Automatic Bad-Take & Filler Removal** — Detects aborted retakes and filler words (`um`, `uh`, `嗯`, `啊`, `那个`), keeping only your clean final take.
@@ -28,11 +33,9 @@ CutWord cleans and edits spoken video like a text document, **100% offline on Ap
   <img src="docs/media/demo.gif" width="100%" alt="CutWord Live Demo" />
 </div>
 
-## Why CutWord?
+## When to use it
 
-- **No Cloud Subscriptions**: Descript charges $16–$24/mo and uploads gigabytes of raw footage to the cloud.
-- **No Paywalled Auto-Captions**: Mainstream consumer editors increasingly lock silence-cutting, filler removal, and SRT export behind VIP tiers.
-- **No 3 GB Python Environments**: No Conda, no PyTorch, no multi-gigabyte Whisper weight downloads. `CutWord` runs directly on macOS's built-in Apple Neural Engine (`SpeechAnalyzer` + `SpeechTranscriber` + `AVFoundation` + `VideoToolbox`) in a **2.2 MB** native bundle.
+Start with a single speaker and a clean recording. Review names, prices, negations and intentional pauses before handing off the cut. Multiple speakers, background music and accents may require more manual corrections.
 
 <div align="center">
   <img src="docs/media/app-studio.png" width="100%" alt="CutWord Native macOS Studio" />
@@ -54,41 +57,39 @@ CutWord cleans and edits spoken video like a text document, **100% offline on Ap
 Requires an Apple Silicon Mac running **macOS 14 (Sonoma) or newer** (`macOS 26+` uses the modern `SpeechAnalyzer` engine; `macOS 14/15` automatically falls back to on-device `SFSpeechRecognizer`).
 
 ```bash
-# Option 1: Homebrew (installs CutWord.app + `cutword` CLI and clears quarantine automatically)
-brew install --cask wang-builds/tap/cutword
-
-# Option 2: Build from source (zero external dependencies)
+# Build from source
 git clone https://github.com/wang-builds/cutword.git
 cd cutword
 ./scripts/package_app.sh
 ```
 
-If downloading the `.dmg` directly from [Releases](https://github.com/wang-builds/cutword/releases/latest), clear macOS Gatekeeper quarantine once before first launch:
-
-```bash
-xattr -cr /Applications/CutWord.app
-```
+For a direct download, use [Releases](https://github.com/wang-builds/cutword/releases/latest). If macOS cannot verify the developer, check the source before proceeding or build from source.
 
 ## CLI Quickstart
 
 ```bash
+export PATH="/Applications/CutWord.app/Contents/MacOS:$PATH"
+
 # Auto-clean pauses, fillers & NG takes, and export subtitled MP4 + SRT + FCPXML
 cutword auto input.mp4 --out clean.mp4 --srt clean.srt --fcpxml clean.fcpxml
 
-# Generate a built-in spoken test video to try CutWord in 5 seconds
+# Generate a built-in spoken test video
 cutword demo --out sample_raw.mp4
 ```
 
 ## Custom Development & Commercial Inquiries
 
-Need custom batch video automation, private creator pipelines, or native macOS/iOS & AI Agent tooling for your team?  
-Reach out directly at **`a3152557994@gmail.com`** or open a thread in [GitHub Discussions](https://github.com/wang-builds/cutword/discussions).
+CutWord remains free and open source. A paid pilot can test one authorized clip against your workflow. We agree on the fee, revision scope, essential lines and target editor before starting.
 
-## More Privacy-First Indie Tools by Wang
+I deliver a rough MP4, a timed SRT and notes on words that need human review. We check the essential lines, subtitle timing and import in the agreed editor. Batch processing and integration are scoped separately.
 
-- [**IslandPrompter**](https://github.com/wang-builds/island-prompter) — Dynamic-Island eye-contact teleprompter with native PiP overlay & offline voice tracking (MIT)
-- [**PaperClean**](https://github.com/wang-builds/paper-clean) — 100% client-side exam sheet handwriting remover & A4 print formatter (MIT)
-- [**PureScan**](https://apps.apple.com/app/id6837347918) · [**CleanShield**](https://apps.apple.com/app/id6836843272) · [**CupSnap**](https://apps.apple.com/app/id6837625024) · [**WaitCam**](https://apps.apple.com/app/id6837624010) — Zero-ad, 100% offline iOS utilities on the App Store
+[Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range) · [a3152557994@gmail.com](mailto:a3152557994@gmail.com) · [Public discussion](https://github.com/wang-builds/cutword/discussions)
+
+Please keep private footage and contact details out of public discussions.
+
+## More projects
+
+[Portfolio](https://wang-builds.github.io/portfolio/) · [Order reconciliation](https://github.com/wang-builds/crossflow-agent) · [Document checks](https://github.com/wang-builds/docaudit-agent)
 
 ## License
 
