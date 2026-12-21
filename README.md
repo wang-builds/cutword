@@ -18,13 +18,15 @@
 
 [**简体中文**](README.md) · [**English**](README.en.md) · [**下载 macOS 安装包 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
 
+**版本说明**　1.1.0 安装包不含最新的重录判断和英文字幕修正。[对照测试与源码运行方法](docs/sample/speech.md)
+
 </div>
 
 **先看样例** · 一段内置合成口播从 22.5 秒剪到 13.2 秒，导出 6 条字幕。[查看删掉了哪一句](docs/sample/README.md) · [检查字幕时间码](docs/sample/cut.srt)
 
 **团队试做** · [询问付费试做](mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A)。[看看如何验收](docs/sample/pilot.md) · 先说最费时的一步和交付格式，无需发送原片。
 
-**同一句话说三遍，应该剪掉两遍吗？** 一段演讲中，旧逻辑把刻意的重复和转折当成了重录。[按时间码看四处误判](https://github.com/wang-builds/cutword/blob/783847954d2ad9e398dd142161f2cfd0a7dbcf08/docs/sample/speech.md)。这次修正还在开发分支，1.1.0 用户请先回听标记处，再决定删哪一句。
+**同一句话说三遍，应该剪掉两遍吗？** 一段演讲中，旧逻辑把刻意的重复和转折当成了重录。[按时间码看四处误判](docs/sample/speech.md)。修正已进入主分支源码。请回听标记处，再决定删哪一句。
 
 ---
 

@@ -17,13 +17,15 @@ Processing runs on Apple Silicon. First use may require downloading a system spe
 
 [**简体中文**](README.md) · [**English**](README.en.md) · [**Download `.dmg` (2.2 MB)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
 
+**Version note** · The 1.1.0 download predates the retake and caption fixes. [Tests and source instructions](docs/sample/speech.md)
+
 </div>
 
 **See the cut** · Our built-in synthetic Mandarin clip went from 22.5 to 13.2 seconds with six subtitle cues. [Inspect the edit](docs/sample/README.md) · [Read the SRT](docs/sample/cut.srt)
 
 **For teams** · [Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range). Tell me what slows you down and what file your editor needs. No footage needed for the first email. [Pilot checklist](docs/sample/pilot.md)
 
-**Would you cut a line someone says three times?** In one speech, the speaker repeated a line for emphasis. The original detector flagged it as a retake. [See four examples with timecodes](https://github.com/wang-builds/cutword/blob/783847954d2ad9e398dd142161f2cfd0a7dbcf08/docs/sample/speech.md). The fix is on a development branch. In version 1.1.0, listen back before deleting repeated lines.
+**Would you cut a line someone says three times?** In one speech, the speaker repeated a line for emphasis. The original detector flagged it as a retake. [See four examples with timecodes](docs/sample/speech.md). The fix is in the main branch source code. Review cuts before exporting.
 
 ---
 

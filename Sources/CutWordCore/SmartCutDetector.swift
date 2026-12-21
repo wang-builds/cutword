@@ -187,33 +187,34 @@ public enum SmartCutDetector {
             let normA = phoneticNormalized(clause: clauses[i], tokens: annotated)
             if normA.count < 4 { continue }
 
-            // Look ahead up to 2 clauses within 5.5 seconds
-            let maxLookahead = min(clauses.count - 1, i + 2)
-            if i + 1 <= maxLookahead {
-                for j in (i + 1)...maxLookahead {
-                    if clauses[j].autoReason == .filler || clauses[j].autoReason == .ngRepeat {
-                        continue
-                    }
-                    let gap = clauses[j].start - clauses[i].end
-                    if gap > 5.5 { break }
-                    let normB = phoneticNormalized(clause: clauses[j], tokens: annotated)
-                    if normB.count < 4 { continue }
+            // A spoken bridge may carry meaning. Only cross a recognized restart cue
+            // or hesitation, and preserve the bridge's own classification.
+            var j = i + 1
+            guard j < clauses.count else { continue }
+            let restartCue = clauses[j].autoReason == .ngRepeat
+            if restartCue || clauses[j].autoReason == .filler { j += 1 }
+            guard j < clauses.count, clauses[j].autoReason == nil,
+                  clauses[j].start - clauses[i].end <= 5.5 else { continue }
 
-                    if isLikelyNGRetake(earlier: normA, later: normB) {
-                        clauses[i].autoReason = .ngRepeat
-                        for tIdx in clauses[i].tokenIndices {
-                            annotated[tIdx].autoCutReason = .ngRepeat
-                        }
-                        // Also mark any short bridge clause between i and j as ngRepeat
-                        if j == i + 2 {
-                            clauses[i + 1].autoReason = .ngRepeat
-                            for tIdx in clauses[i + 1].tokenIndices {
-                                annotated[tIdx].autoCutReason = .ngRepeat
-                            }
-                        }
-                        break
-                    }
-                }
+            let normB = phoneticNormalized(clause: clauses[j], tokens: annotated)
+            if restartCue {
+                // A clear restart signal permits fuzzy matching, including homophones.
+                guard isLikelyNGRetake(earlier: normA, later: normB) else { continue }
+            } else {
+                // Without a cue, require an unfinished fragment followed by its
+                // continuation. Parallel questions and repeated sentences stay intact.
+                let earlier = spokenText(clauses[i], tokens: annotated)
+                let later = spokenText(clauses[j], tokens: annotated)
+                guard let last = earlier.last, !last.isPunctuation,
+                      later.count > earlier.count, later.hasPrefix(earlier),
+                      normB.count > normA.count else { continue }
+                if last.isASCII && (last.isLetter || last.isNumber),
+                   let next = later.dropFirst(earlier.count).first,
+                   !next.isWhitespace && !next.isPunctuation { continue }
+            }
+            clauses[i].autoReason = .ngRepeat
+            for tIdx in clauses[i].tokenIndices {
+                annotated[tIdx].autoCutReason = .ngRepeat
             }
         }
 
@@ -384,6 +385,11 @@ public enum SmartCutDetector {
         return TranscriptClause(tokenIndices: indices, start: s, end: e)
     }
 
+    private static func spokenText(_ clause: TranscriptClause, tokens: [WordToken]) -> String {
+        clause.tokenIndices.map { tokens[$0].text }.joined()
+            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
     private static func normalizedPlainText(clause: TranscriptClause, tokens: [WordToken]) -> String {
         var out = ""
         for idx in clause.tokenIndices {
@@ -548,17 +554,22 @@ public enum SmartCutDetector {
                 let cleanText = tok.text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if cleanText.isEmpty { continue }
 
-                if chunkCharCount + cleanText.count > maxChars && !chunkWords.isEmpty {
+                // Apple Speech often prefixes each English token with a space.
+                // Preserve that boundary in both SRT and burned-in captions.
+                let hasSpace = tok.text.first?.isWhitespace == true
+                let width = cleanText.count + (hasSpace ? 1 : 0)
+                if chunkCharCount + width > maxChars && !chunkWords.isEmpty {
                     flushChunk()
                 }
+                let displayText = hasSpace && !chunkWords.isEmpty ? " " + cleanText : cleanText
                 chunkWords.append(
                     CaptionWordTiming(
-                        text: cleanText,
+                        text: displayText,
                         outputStart: outStart,
                         outputEnd: max(outStart + 0.04, outEnd)
                     )
                 )
-                chunkCharCount += cleanText.count
+                chunkCharCount += displayText.count
             }
             flushChunk()
         }
