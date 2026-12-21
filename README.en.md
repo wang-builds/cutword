@@ -8,6 +8,8 @@
 
 Processing runs on Apple Silicon. First use may require downloading a system speech model.
 
+[Follow Yang He](https://github.com/a3152557994-ship-it) · [Discuss a tricky edit](https://github.com/wang-builds/cutword/discussions)
+
 [![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
 [![Swift](https://img.shields.io/badge/Swift-6.2%20Native-F05138?logo=swift&logoColor=white)](Package.swift)
@@ -21,11 +23,7 @@ Processing runs on Apple Silicon. First use may require downloading a system spe
 
 **For teams** · [Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range). Tell me what slows you down and what file your editor needs. No footage needed for the first email. [Pilot checklist](docs/sample/pilot.md)
 
-- **16kHz Acoustic Silence Trimming** — Automatically cuts dead air (`≥ 0.45s`) while keeping `120ms` natural breath padding and `8ms` click-free audio crossfades.
-- **Automatic Bad-Take & Filler Removal** — Detects aborted retakes and filler words (`um`, `uh`, `嗯`, `啊`, `那个`), keeping only your clean final take.
-- **Click Words to Cut Video Instantly** — Left-click any word to toggle cut/keep with zero-render `AVMutableComposition` preview; right-click to fix typos.
-- **3 Zero-Paywall Export Formats** — Export burned-in karaoke MP4 (`VideoToolbox`), clean MP4 + calibrated `.srt` (for CapCut/Premiere/Resolve), or lossless `FCPXML v1.10`.
-- **2.2 MB Native Bundle + CLI & Agent Skill** — Powered by macOS's built-in Apple Neural Engine, complete with `cutword auto` CLI and [`SKILL.md`](skills/cutword/SKILL.md) for AI coding agents.
+**Would you cut a line someone says three times?** In one speech, the speaker repeated a line for emphasis. The original detector flagged it as a retake. [See four examples with timecodes](https://github.com/wang-builds/cutword/blob/783847954d2ad9e398dd142161f2cfd0a7dbcf08/docs/sample/speech.md). The fix is on a development branch. In version 1.1.0, listen back before deleting repeated lines.
 
 ---
 
@@ -44,7 +42,7 @@ Start with a single speaker and a clean recording. Review names, prices, negatio
 ## Features
 
 - **16kHz Acoustic Silence Trimming**: Automatically removes dead air (`≥ 0.45s`) while preserving `120ms` natural breath padding and applying `8ms` audio cross-fades at every splice to eliminate clicks/pops.
-- **NG Bad-Take & Filler Word Detection**: Automatically flags filler words (`uh`, `um`, `嗯`, `啊`, `那个`, `就是说`) and repeated aborted takes, keeping only your final clean delivery.
+- **NG Bad-Take & Filler Word Detection**: Automatically flags filler words (`uh`, `um`, `嗯`, `啊`, `那个`, `就是说`) and possible retakes for you to review.
 - **Click Words to Cut Video**: Click any token to toggle cut/keep with instant zero-render `AVMutableComposition` preview; right-click any token to fix homophone typos.
 - **3 Export Workflows**:
   1. **Karaoke Subtitled MP4** (`CoreImage` dynamic word highlight + `VideoToolbox` hardware acceleration)
@@ -85,7 +83,7 @@ I deliver a rough MP4, a timed SRT and notes on words that need human review. We
 
 [Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range) · [a3152557994@gmail.com](mailto:a3152557994@gmail.com) · [Public discussion](https://github.com/wang-builds/cutword/discussions)
 
-Please keep private footage and contact details out of public discussions.
+You can also email [a3152557994@gmail.com](mailto:a3152557994@gmail.com). Please keep private footage and contact details out of public discussions.
 
 ## More projects
 

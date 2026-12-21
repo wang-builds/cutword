@@ -8,7 +8,7 @@
 
 剪字在 Apple Silicon 上本地处理。首次使用可能需要联网下载系统语音包。
 
-作者 / Maintainer：**贺洋 (Yang He)** · Personal GitHub: [@a3152557994-ship-it](https://github.com/a3152557994-ship-it) · Apple App Store Developer: **Yang He**
+[关注作者贺洋 · Yang He](https://github.com/a3152557994-ship-it) · [讨论容易剪错的句子](https://github.com/wang-builds/cutword/discussions)
 
 [![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
@@ -22,13 +22,9 @@
 
 **先看样例** · 一段内置合成口播从 22.5 秒剪到 13.2 秒，导出 6 条字幕。[查看删掉了哪一句](docs/sample/README.md) · [检查字幕时间码](docs/sample/cut.srt)
 
-**团队批量剪辑** · [询问付费试做](mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A)。[看看如何验收](docs/sample/pilot.md) · 先说最费时的一步和交付格式，无需发送原片。
+**团队试做** · [询问付费试做](mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A)。[看看如何验收](docs/sample/pilot.md) · 先说最费时的一步和交付格式，无需发送原片。
 
-- **✂️ 毫秒级自动剪气口 (`16kHz` Silence Trim)**：自动切除 `≥0.45s` 冷场静音，保留 `120ms` 自然呼吸留白并加 `8ms` 音频淡入淡出，减少切点爆音。
-- **🔁 NG 重录废句与口癖自动剔除 (Retake & Filler Removal)**：同音感知自动划除「说错重来」的前遍废句与 `嗯 / 啊 / 那个 / 就是说 / um / uh` 口癖水词。
-- **📝 删字即剪片 + 零渲染实时预览 (Click-to-Cut Transcript)**：左键点任意字词秒切保留/剔除并实时跳接预览，右键直接修正同音错别字。
-- **🎬 三路零门槛导出 (`MP4` / `.srt` / `FCPXML`)**：一键直出卡拉 OK 高亮字幕成片、校准 `.srt`或无损 `FCPXML v1.10` 时间轴。
-- **⚡ 2.2 MB 纯原生离线 + CLI 自动化**：直接调用 Apple Silicon 系统内置神经网络引擎（0 Python / 0 API Key），自带 `cutword auto` 命令行与 AI Agent Skill。
+**同一句话说三遍，应该剪掉两遍吗？** 一段演讲中，旧逻辑把刻意的重复和转折当成了重录。[按时间码看四处误判](https://github.com/wang-builds/cutword/blob/783847954d2ad9e398dd142161f2cfd0a7dbcf08/docs/sample/speech.md)。这次修正还在开发分支，1.1.0 用户请先回听标记处，再决定删哪一句。
 
 ---
 
@@ -53,9 +49,9 @@
 ## 核心特性
 
 - **✂️ 毫秒级气口切除 + 自然呼吸留白 + 防爆音过渡**  
-  基于 `16kHz PCM` 声学能量扫描，自动切除 `≥ 0.45s`（可滑块实时调节）的冷场静音；智能保留字词首尾 `120ms` 自然呼吸气口，并在每一处跳剪接缝自动施加 `8ms` 音频淡入淡出斜坡，彻底告别硬切「咔哒」爆音。
+  基于 `16kHz PCM` 声学能量扫描，自动切除 `≥ 0.45s`（可滑块实时调节）的冷场静音；智能保留字词首尾 `120ms` 自然呼吸气口，并在每一处跳剪接缝自动施加 `8ms` 音频淡入淡出斜坡，降低剪点处的爆音风险。
 - **🔁 中文同音感知「NG 重录废句」自动识别**  
-  针对口播高频出现的 *「今天给大家实测一款本地剪辑……不对重来……今天给大家实测一款完全免费的本地口播文字剪辑工具」*，内置中文常见同音字归一与前缀相似度比对，自动将前一遍废稿整句标红划除，精准保留最后一遍完整表达。
+  针对口播高频出现的 *「今天给大家实测一款本地剪辑……不对重来……今天给大家实测一款完全免费的本地口播文字剪辑工具」*，内置中文常见同音字归一与前缀相似度比对，标出可能要删的前一遍。遇到排比或强调，请手动确认。
 - **🧹 中英口癖水词一键标橙剔除**  
   自动识别独立口癖与犹豫词（`嗯`、`啊`、`呃`、`那个`、`就是说`、`怎么说呢`、`um`、`uh` 等），保留人工复核入口。
 - **📝 真正的「删字即剪片」+ 实时无损跳接预览**  
@@ -147,7 +143,7 @@ CutWord (Pure Swift 6.2 · Zero External Dependencies)
 
 [询问付费试做](mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A) · [a3152557994@gmail.com](mailto:a3152557994@gmail.com) · [3152557994@qq.com](mailto:3152557994@qq.com) · [公开讨论](https://github.com/wang-builds/cutword/discussions)
 
-请勿把未公开素材或个人信息发到公开讨论区。
+也可直接发邮件给 [a3152557994@gmail.com](mailto:a3152557994@gmail.com)。公开讨论请用虚构台词，避免透露个人信息或未授权素材。
 
 ---
 
