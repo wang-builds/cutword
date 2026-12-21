@@ -4,7 +4,12 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-VERSION="${VERSION:-1.1.0}"
+VERSION="${VERSION:-1.1.1}"
+BUILD_NUMBER="${BUILD_NUMBER:-111}"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ! "$BUILD_NUMBER" =~ ^[0-9]+$ ]]; then
+  echo "Expected a three-part VERSION and a numeric BUILD_NUMBER" >&2
+  exit 1
+fi
 APP_NAME="CutWord"
 BUNDLE_ID="com.wangbuilds.cutword"
 DIST_DIR="$ROOT_DIR/dist"
@@ -20,6 +25,7 @@ BIN_DIR="$(swift build -c release --show-bin-path)"
 rm -rf "$APP_BUNDLE" "$DMG_PATH"
 mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
 
+cp "$ROOT_DIR/LICENSE" "$APP_BUNDLE/Contents/Resources/LICENSE.txt"
 cp "$BIN_DIR/CutWordApp" "$APP_BUNDLE/Contents/MacOS/CutWordApp"
 cp "$BIN_DIR/cutword" "$APP_BUNDLE/Contents/MacOS/cutword"
 chmod +x "$APP_BUNDLE/Contents/MacOS/CutWordApp" "$APP_BUNDLE/Contents/MacOS/cutword"
@@ -62,7 +68,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
   <key>CFBundleShortVersionString</key>
   <string>${VERSION}</string>
   <key>CFBundleVersion</key>
-  <string>110</string>
+  <string>${BUILD_NUMBER}</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.video</string>
   <key>LSMinimumSystemVersion</key>
