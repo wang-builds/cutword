@@ -2,7 +2,7 @@
 
 **这段演讲里，三遍都要留。** 同一个句子从第一次宣告到最后一次展开，语气一直在变化。如果只看文字相似度，很容易把强调当成重录。
 
-下列改动已进入主分支源码。当前下载页的 1.1.0 安装包没有包含这里的改动。
+下列改动已进入主分支和 [1.1.1 预览版](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1)。正式版 1.1.0 仍使用旧逻辑。预览版未经 Apple 公证，系统可能拦截。
 
 ## 怎样检查剪辑有没有改变原意
 
@@ -55,4 +55,4 @@ ffmpeg -ss 526.05 -i rice.ogv -t 52.92 -c:v libx264 -crf 15 -preset veryfast -c:
 
 ## English summary
 
-A repeated line can be intentional. Two transcript passes on the same speech both triggered four false retake flags on the baseline. The proposed detector kept all four passages on each replay. It also preserves English word spacing in captions. Review the audio around cuts and proofread the transcript before delivery. The fix is in the main branch, but not in the version 1.1.0 installer.
+A repeated line can be intentional. Two transcript passes on the same speech both triggered four false retake flags on the baseline. The updated detector kept all four passages on each replay. It also preserves English word spacing in captions. Review the audio around cuts and proofread the transcript before delivery. The fix is available on the main branch and in the [1.1.1 preview](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1). The stable 1.1.0 installer uses the earlier detector.

@@ -15,9 +15,9 @@ Processing runs on Apple Silicon. First use may require downloading a system spe
 [![Swift](https://img.shields.io/badge/Swift-6.2%20Native-F05138?logo=swift&logoColor=white)](Package.swift)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[**简体中文**](README.md) · [**English**](README.en.md) · [**Download `.dmg` (2.2 MB)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
+[**简体中文**](README.md) · [**English**](README.en.md) · [**Download stable 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
 
-**Version note** · The 1.1.0 download predates the retake and caption fixes. [Tests and source instructions](docs/sample/speech.md)
+[**Try the 1.1.1 preview**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) for fewer false retake flags and improved English caption spacing. The preview is ad hoc signed and has no Apple notarization. macOS may block it. [Tests and source instructions](docs/sample/speech.md)
 
 </div>
 

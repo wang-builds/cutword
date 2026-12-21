@@ -16,9 +16,9 @@
 [![Offline](https://img.shields.io/badge/Privacy-100%25%20On--Device-059669)](#技术架构)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[**简体中文**](README.md) · [**English**](README.en.md) · [**下载 macOS 安装包 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
+[**简体中文**](README.md) · [**English**](README.en.md) · [**下载正式版 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
 
-**版本说明**　1.1.0 安装包不含最新的重录判断和英文字幕修正。[对照测试与源码运行方法](docs/sample/speech.md)
+[**试用 1.1.1 预览版**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) · 减少误删刻意重复的句子，修正英文字幕空格。仅有临时签名，未经 Apple 公证，系统可能拦截。[对照测试与源码运行方法](docs/sample/speech.md)
 
 </div>
 
