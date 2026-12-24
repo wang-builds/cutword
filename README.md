@@ -4,15 +4,27 @@
 
 # CutWord · 剪字
 
-**在 Mac 上对着文字剪口播。点掉说错的那一句，回听剪切点，再导出视频和同步字幕。**
+**剪掉一句口误，两种语言的字幕一起调时间。**
 
-适用于 Apple Silicon Mac，macOS 14 及以上。语音在本机识别，第一次可能需要下载系统语言包。
+[**打开网页版，直接试剪**](https://wang-builds.github.io/cutword/#zh) · [使用说明](web/README.md) · [English](README.en.md)
 
-[**简体中文**](README.md) · [**English**](README.en.md) · [**下载正式版 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
-
-[**试用 1.1.1 预览版**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) · 减少误删刻意重复的句子，修正英文字幕空格。仅有临时签名，未经 Apple 公证，系统可能拦截。[对照测试与源码运行方法](docs/sample/speech.md)
+有现成的 SRT 或 WebVTT 字幕就能用。免注册，素材留在本机。也可以把整个网页存成一个文件，断网再剪。
 
 </div>
+
+[![剪字网页版，标出被剪到一半的英文字幕](docs/media/cutword-web.png)](https://wang-builds.github.io/cutword/#zh)
+
+渡船到底是八点开，还是九点开？示例里，中文把“不对，重来”单独写了一句，英文却把它和正确的开船时间写在一起。整条删掉，九点也跟着没了。
+
+点**回看剪口**，再点**导出 → 先复核字幕**。删去英文里的口误，就能保留正确的时间和码头。网页版导出两份新字幕和剪辑清单，用 LosslessCut 或 FFmpeg 生成视频。
+
+## Mac 版 · 从语音识别到导出视频
+
+手里只有视频时，可以用 Mac 版识别口播、检查重录和停顿，直接导出视频和字幕。适用于 Apple Silicon Mac，macOS 14 及以上。第一次可能需要下载系统语言包。
+
+[**下载正式版 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
+
+[**试用 1.1.1 预览版**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) · 减少误删刻意重复的句子，修正英文字幕空格。仅有临时签名，未经 Apple 公证，系统可能拦截。[对照测试与源码运行方法](docs/sample/speech.md)
 
 我是[贺洋](https://github.com/a3152557994-ship-it)，剪字的维护者。测试用的演讲里，讲者连说三遍 “We choose to go”。剪字把第一遍标成了要删的重录。可这三遍恰好是整段演讲最想强调的地方。
 

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="CutWord Web · 剪掉口误，两轨字幕同步">
+<meta property="og:description" content="Try a bilingual edit in your browser. No signup, no uploads. 用已校对的双语字幕剪视频，自动找出剪到半句的地方。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wang-builds.github.io/cutword/">
+<meta property="og:image" content="https://wang-builds.github.io/cutword/media/cutword-web.png">
+<meta property="og:image:alt" content="CutWord Web showing a ferry story with one translation crossing the cut">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="CutWord Web 剪字 · Cut video by removing subtitle lines. Retime two SRT or WebVTT tracks, review clipped captions and export LosslessCut CSV or FFmpeg instructions. 本地双语字幕剪辑。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>剪字 · CutWord Web</title>
+<link rel="icon" href="data:,">
+<style>/* CSS */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4b45e6"/><path d="M8 10h12l-3 4H8zm0 8h6l-3 4H8zm11 0h5v4h-8z" fill="white"/><path d="M24 7 12 25" stroke="#c6ff77" stroke-width="2.6"/></svg>CutWord <small>WEB</small></div>
+ <div class="row"><button id="lang" class="plain">English</button><a id="repo" href="https://github.com/wang-builds/cutword" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1Z"/></svg> GitHub</a></div>
+</div></header>
+<main class="wrap">
+ <section class="intro">
+  <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
+  <div class="row"><button id="demo" class="plain" data-i="demo"></button><button id="import"><span aria-hidden="true">＋</span> <span data-i="import"></span></button></div>
+ </section>
+ <div id="banner" role="status" hidden></div>
+ <div class="studio">
+  <div class="left">
+   <section class="monitor panel">
+    <div class="head"><span class="name" id="name"></span><div class="switch"><button id="raw" data-i="raw"></button><button id="edited" data-i="edited"></button></div></div>
+    <div class="screen" id="screen">
+     <!-- SCENE -->
+     <video playsinline preload="metadata" hidden id="video"></video>
+     <div id="noSource" hidden data-i="silent"></div>
+     <div id="cc" dir="auto"><div id="mainText"></div><div id="subText"></div></div>
+    </div>
+    <div class="controls">
+     <div class="row"><button class="play" id="play"></button><span id="time" class="mono"></span><span class="mono" id="total"></span><button id="replay" class="plain" data-i="replay"></button></div>
+     <div class="line"><div id="rail"></div><div id="head"></div><input type="range" min="0" max="1" step="1" id="seek" value="0" aria-label="Seek"></div>
+     <div class="scale"><span data-i="orig"></span><span id="sourceClock" class="mono"></span></div>
+    </div>
+   </section>
+   <section class="panel summary">
+    <div class="row"><div><div class="note" data-i="runtime"></div><strong id="duration"></strong></div><button id="export"><span data-i="export"></span> ↓</button></div>
+    <p id="recap"></p>
+    <button id="review" class="alert" hidden></button>
+   </section>
+  </div>
+  <section class="panel sheet">
+    <div class="head"><h2 data-i="transcript"></h2><button id="undo" class="plain" data-i="undo"></button><button id="reset" class="plain" data-i="reset"></button></div>
+    <div class="row guide"><span id="how" data-i="how"></span><span class="mono" id="ratio"></span></div>
+    <div id="lines" tabindex="0" aria-label="Subtitles"></div>
+    <div class="bottom"><span data-i="join"></span><span id="gap"></span></div>
+  </section>
+ </div>
+ <p class="limit" data-i="limit"></p>
+ <div class="extra"><details id="help"><summary data-i="details"></summary><div id="instructions"></div></details>
+ <button type="button" id="share" class="plain" data-i="share"></button></div>
+</main>
+<footer class="wrap"><div class="row"><span id="by"></span><a href="mailto:a3152557994@gmail.com?subject=CutWord%20Web" data-i="contact"></a></div><div class="row"><a href="./index.html" id="offline" download="CutWord-Web.html" data-i="offline"></a><a href="https://github.com/wang-builds/cutword/issues/new" data-i="feedback" target="_blank" rel="noopener noreferrer"></a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="head"><h2 id="dialogTitle"></h2><button class="plain" id="close" aria-label="Close">×</button></div>
+ <div id="contents"></div>
+ <p id="warning" role="alert" hidden></p>
+</dialog>
+<div class="sr" id="announce" role="status"></div>
+<noscript>Enable JavaScript to use this offline editor. 请启用 JavaScript。</noscript>
+<script>/* JS */</script>
+</body></html>

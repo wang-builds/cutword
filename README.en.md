@@ -4,15 +4,27 @@
 
 # CutWord (剪字)
 
-**Edit a spoken video by editing its transcript.** Review retakes and pauses on your Mac, then hand off a rough cut with subtitles timed to the new edit.
+**Cut a false start by deleting a subtitle line. Keep both languages in sync.**
 
-Processing runs on Apple Silicon. First use may require downloading a system speech model.
+[**Try it in the browser**](https://wang-builds.github.io/cutword/#en) · [Web editor guide](web/README.md) · [简体中文](README.md)
 
-[**简体中文**](README.md) · [**English**](README.en.md) · [**Download stable 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
-
-[**Try the 1.1.1 preview**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) for fewer false retake flags and improved English caption spacing. The preview is ad hoc signed and has no Apple notarization. macOS may block it. [Tests and source instructions](docs/sample/speech.md)
+Already have captions? Try the silent sample or load your own SRT or WebVTT. No upload or signup. Save the single HTML file to work offline.
 
 </div>
+
+[![CutWord Web showing the correct departure time inside a partially cut translation](docs/media/cutword-web-en.png)](https://wang-builds.github.io/cutword/#en)
+
+In the demo, “Let me start over” and the correct ferry departure share one English caption. Deleting the entire caption would lose the right answer. Click **Replay cut**, then **Export → Review captions** to keep the departure and drop the false start.
+
+The web editor exports retimed subtitles and a cut list for LosslessCut or FFmpeg. Use the Mac app below for speech recognition and direct MP4 export.
+
+## Native Mac app
+
+Review retakes and pauses on Apple Silicon with macOS 14 or later. First use may require downloading a system speech model.
+
+[**Download stable 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
+
+[**Try the 1.1.1 preview**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) for fewer false retake flags and improved English caption spacing. The preview is ad hoc signed and has no Apple notarization. macOS may block it. [Tests and source instructions](docs/sample/speech.md)
 
 I’m [Yang He](https://github.com/a3152557994-ship-it). In a test speech, CutWord flagged the first of three “We choose to go” lines as a retake. The speaker was building emphasis. All three belonged there.
 
