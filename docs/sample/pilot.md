@@ -4,7 +4,7 @@
 
 ## 试做前
 
-第一封邮件只需说明语言、常见时长、每周数量、当前耗时最多的步骤，以及下一位剪辑师使用的软件和版本。不要发未公开的客户素材。先商定费用、交期、修改次数、素材使用权限和删除时间，再开始制作。
+[给贺洋发邮件](mailto:a3152557994@gmail.com?subject=CutWord%20口播试剪)，先说说哪一步最费时间就好。语种、时长和交接软件可以接着聊。不要发未公开的客户素材。先商定费用、交期、修改次数、素材使用权限和删除时间，再开始制作。
 
 ## 交付和验收
 
@@ -20,6 +20,6 @@
 
 ## English
 
-For the first email, describe your language, weekly volume, typical duration, bottleneck and target editor. Keep private footage out of email and public issues. Agree on the fee, delivery date, revision count, rights and deletion date before sharing a clip.
+[Email Yang](mailto:a3152557994@gmail.com?subject=CutWord%20editing) about the part that takes the most time. We can discuss language, length and editing software next. Keep private footage out of email and public issues. Agree on the fee, delivery date, revision count, rights and deletion date before sharing a clip.
 
 Check the rough MP4 against the must-keep list, especially names, numbers and negations. Import the SRT in the agreed editor and check both ends and every cut. Review the notes on uncertain words and retakes. Compare total editing and review time with your current process before deciding whether to scale.

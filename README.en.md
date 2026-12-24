@@ -8,24 +8,17 @@
 
 Processing runs on Apple Silicon. First use may require downloading a system speech model.
 
-[Follow Yang He](https://github.com/a3152557994-ship-it) · [Discuss a tricky edit](https://github.com/wang-builds/cutword/discussions)
-
-[![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
-[![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
-[![Swift](https://img.shields.io/badge/Swift-6.2%20Native-F05138?logo=swift&logoColor=white)](Package.swift)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
 [**简体中文**](README.md) · [**English**](README.en.md) · [**Download stable 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg)
 
 [**Try the 1.1.1 preview**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) for fewer false retake flags and improved English caption spacing. The preview is ad hoc signed and has no Apple notarization. macOS may block it. [Tests and source instructions](docs/sample/speech.md)
 
 </div>
 
-**See the cut** · Our built-in synthetic Mandarin clip went from 22.5 to 13.2 seconds with six subtitle cues. [Inspect the edit](docs/sample/README.md) · [Read the SRT](docs/sample/cut.srt)
+I’m [Yang He](https://github.com/a3152557994-ship-it). In a test speech, CutWord flagged the first of three “We choose to go” lines as a retake. The speaker was building emphasis. All three belonged there.
 
-**For teams** · [Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range). Tell me what slows you down and what file your editor needs. No footage needed for the first email. [Pilot checklist](docs/sample/pilot.md)
+The preview keeps complete repeated sentences unless it detects a retake cue. That leaves a little more for you to review. [Compare the four cuts with timecodes](docs/sample/speech.md).
 
-**Would you cut a line someone says three times?** In one speech, the speaker repeated a line for emphasis. The original detector flagged it as a retake. [See four examples with timecodes](docs/sample/speech.md). The fix is in the main branch source code. Review cuts before exporting.
+[Inspect the Mandarin sample](docs/sample/README.md) · [Discuss a tricky cut](https://github.com/wang-builds/cutword/discussions) · [Hire me for a rough cut](docs/sample/pilot.md)
 
 ---
 
@@ -83,9 +76,7 @@ CutWord remains free and open source. A paid pilot can test one authorized clip 
 
 I deliver a rough MP4, a timed SRT and notes on words that need human review. We check the essential lines, subtitle timing and import in the agreed editor. Batch processing and integration are scoped separately.
 
-[Discuss a paid pilot](mailto:a3152557994@gmail.com?subject=CutWord%20pilot&body=Current%20bottleneck%0AWeekly%20volume%2C%20duration%20and%20language%0AEditing%20tool%20and%20output%20format%0AWhat%20must%20be%20kept%0AOptional%20budget%20range) · [a3152557994@gmail.com](mailto:a3152557994@gmail.com) · [Public discussion](https://github.com/wang-builds/cutword/discussions)
-
-You can also email [a3152557994@gmail.com](mailto:a3152557994@gmail.com). Please keep private footage and contact details out of public discussions.
+[Email me about a clip](mailto:a3152557994@gmail.com?subject=CutWord%20editing) at a3152557994@gmail.com. Tell me which part of the edit takes the most time. No footage needed for the first email.
 
 ## More projects
 

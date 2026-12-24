@@ -4,17 +4,9 @@
 
 # CutWord · 剪字
 
-**说错一句又重录？在 Mac 上按文字剪口播，保留满意的那一遍，再把粗剪视频和对齐的字幕交给剪辑师。**
+**在 Mac 上对着文字剪口播。点掉说错的那一句，回听剪切点，再导出视频和同步字幕。**
 
-剪字在 Apple Silicon 上本地处理。首次使用可能需要联网下载系统语音包。
-
-[关注作者贺洋 · Yang He](https://github.com/a3152557994-ship-it) · [讨论容易剪错的句子](https://github.com/wang-builds/cutword/discussions)
-
-[![Release](https://img.shields.io/github/v/release/wang-builds/cutword?color=10b981&label=Download%20DMG)](https://github.com/wang-builds/cutword/releases/latest)
-[![Platform](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-111827?logo=apple)](https://github.com/wang-builds/cutword/releases/latest)
-[![Swift](https://img.shields.io/badge/Swift-6.2%20Native-F05138?logo=swift&logoColor=white)](Package.swift)
-[![Offline](https://img.shields.io/badge/Privacy-100%25%20On--Device-059669)](#技术架构)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+适用于 Apple Silicon Mac，macOS 14 及以上。语音在本机识别，第一次可能需要下载系统语言包。
 
 [**简体中文**](README.md) · [**English**](README.en.md) · [**下载正式版 1.1.0 (.dmg)**](https://github.com/wang-builds/cutword/releases/download/v1.1.0/CutWord-1.1.0-macos-arm64.dmg) · [**命令行与 AI Agent Skill**](#命令行与-ai-agent-skill) · [**商务合作 / 企业定制**](#商务合作与企业定制)
 
@@ -22,11 +14,11 @@
 
 </div>
 
-**先看样例** · 一段内置合成口播从 22.5 秒剪到 13.2 秒，导出 6 条字幕。[查看删掉了哪一句](docs/sample/README.md) · [检查字幕时间码](docs/sample/cut.srt)
+我是[贺洋](https://github.com/a3152557994-ship-it)，剪字的维护者。测试用的演讲里，讲者连说三遍 “We choose to go”。剪字把第一遍标成了要删的重录。可这三遍恰好是整段演讲最想强调的地方。
 
-**团队试做** · [询问付费试做](mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A)。[看看如何验收](docs/sample/pilot.md) · 先说最费时的一步和交付格式，无需发送原片。
+我把重录判断改得保守了一点。没有明确的重录口令时，完整的重复句会留下来，你得多看一遍。[看这次测试的四处误判和修改前后对照](docs/sample/speech.md)。
 
-**同一句话说三遍，应该剪掉两遍吗？** 一段演讲中，旧逻辑把刻意的重复和转折当成了重录。[按时间码看四处误判](docs/sample/speech.md)。修正已进入主分支源码。请回听标记处，再决定删哪一句。
+[看中文样片的剪切记录](docs/sample/README.md) · [说说你遇到的误剪](https://github.com/wang-builds/cutword/discussions) · [找我试剪一条口播](docs/sample/pilot.md)
 
 ---
 
@@ -34,7 +26,7 @@
   <img src="docs/media/demo.gif" width="100%" alt="CutWord 实机演示动图" />
 </div>
 
-> **💡 科技博主 / 开发者 实测提示**：打开软件无需自备口播素材，直接点击右上角 **「一键载入实测废片」**，本机即刻生成一段含「冷场停顿 + 说错重录 NG 句 + 口癖词」的测试视频并完成自动精剪，开箱即可验证效果。
+不想先拿自己的素材试？打开应用，点右上角的「一键载入实测废片」。内置的中文合成样片里有一句“不对，重来”。听听前一句有没有删干净，下一句开头有没有被切掉。
 
 ---
 
@@ -48,21 +40,11 @@
 
 ---
 
-## 核心特性
+## 剪完先听这三个地方
 
-- **✂️ 毫秒级气口切除 + 自然呼吸留白 + 防爆音过渡**  
-  基于 `16kHz PCM` 声学能量扫描，自动切除 `≥ 0.45s`（可滑块实时调节）的冷场静音；智能保留字词首尾 `120ms` 自然呼吸气口，并在每一处跳剪接缝自动施加 `8ms` 音频淡入淡出斜坡，降低剪点处的爆音风险。
-- **🔁 中文同音感知「NG 重录废句」自动识别**  
-  针对口播高频出现的 *「今天给大家实测一款本地剪辑……不对重来……今天给大家实测一款完全免费的本地口播文字剪辑工具」*，内置中文常见同音字归一与前缀相似度比对，标出可能要删的前一遍。遇到排比或强调，请手动确认。
-- **🧹 中英口癖水词一键标橙剔除**  
-  自动识别独立口癖与犹豫词（`嗯`、`啊`、`呃`、`那个`、`就是说`、`怎么说呢`、`um`、`uh` 等），保留人工复核入口。
-- **📝 真正的「删字即剪片」+ 实时无损跳接预览**  
-  - **左键点任意字词**：立即切换「划除 / 保留」对应时间轴视频片段，左侧 `AVMutableComposition` 播放器**零等待实时预览跳接效果**（无需先渲染导出）。  
-  - **右键点任意字词**：秒改同音错别字，实时同步到烧录字幕与导出 `.srt`。
-- **按工作流选择输出**
-  1. 直接查看带逐字高亮字幕的 MP4。
-  2. 需要继续排版时，导出无字幕 MP4 和匹配的 SRT 字幕。
-  3. 需要继续调整切点时，试用 FCPXML 时间轴，并保留原始素材文件。请先在目标剪辑软件和版本上验证导入。
+1. **说错重来**　先听标记前后的两句话。如果上一句只是故意强调，点一下对应文字就能保留。
+2. **停顿和句尾**　默认检查至少 0.45 秒的静音，留白 0.12 秒。剪到尾音时，试着把留白调长。语速和录音环境不同，需要逐段回听。
+3. **字幕**　右键改识别错的词。尤其要核对人名、价格和否定词。需要在其他软件里排版，可以导出不带字幕的 MP4 和单独的 SRT。导出 FCPXML 后请在目标编辑器里试导入，并保留原始素材。
 
 ## 安装指南
 
@@ -88,19 +70,19 @@ open dist/CutWord.app
 
 ## 命令行与 AI Agent Skill
 
-`CutWord.app` 内置了完整的无头命令行工具 `cutword`（可从 `/Applications/CutWord.app/Contents/MacOS/cutword` 调用），非常适合批量自动化剪辑或交给 AI 编程助手调用：
+`CutWord.app` 内置了完整的无头命令行工具 `cutword`（可从 `/Applications/CutWord.app/Contents/MacOS/cutword` 调用），可用下列命令处理一条视频。请先确认输出文件名没有被占用。
 
 ```bash
 export PATH="/Applications/CutWord.app/Contents/MacOS:$PATH"
 
-# 1. 一键全自动精剪口播视频（切气口 + 删口癖 + 删 NG 废句 + 烧录高亮字幕 + 导出 SRT 与 FCPXML）
+# 1. 导出口播粗剪、字幕和时间线
 cutword auto raw_talking.mp4 \
   --out clean_subtitled.mp4 \
   --srt clean.srt \
   --fcpxml clean.fcpxml
 
 # 2. 仅导出纯净精剪无字幕 MP4 + 对齐好的 SRT（适合拖进剪映/PR 加自定义花字）
-cutword auto raw_talking.mp4 --no-subtitles --out clean_pure.mp4 --srt clean.srt
+cutword auto raw_talking.mp4 --no-burn-captions --out clean_pure.mp4 --srt clean.srt
 
 # 3. 仅输出逐字时间戳与废片切点 JSON 报告（不渲染视频）
 cutword analyze raw_talking.mp4 --json > report.json
@@ -111,10 +93,10 @@ cutword demo --out sample_raw.mp4
 
 ### 接入 Claude Code / Cursor / Codex / Antigravity
 
-仓库内置标准 Agent Skill 文件 [`skills/cutword/SKILL.md`](skills/cutword/SKILL.md)，复制到你的 Agent 技能目录后，直接对 AI 说 **「帮我把桌面那条口播视频的气口和说错重录的废话剪掉，顺便出个字幕版」** 即可全自动完成：
+[命令行使用说明](skills/cutword/SKILL.md)可以交给编程助手参考。下面的示例把说明复制到 Claude Code 的个人技能目录，已有同名文件时请先比较内容。
 
 ```bash
-mkdir -p ~/.claude/skills/cutword && cp skills/cutword/SKILL.md ~/.claude/skills/cutword/
+mkdir -p ~/.claude/skills/cutword && cp -n skills/cutword/SKILL.md ~/.claude/skills/cutword/
 ```
 
 ---
@@ -143,9 +125,7 @@ CutWord (Pure Swift 6.2 · Zero External Dependencies)
 - **交付**　按约定提供粗剪 MP4 和 SRT，标出需人工确认的词句。若要接入现有软件，先核对软件与版本。
 - **验收**　对照保留清单，检查字幕首尾和剪切点，再由剪辑师在指定软件中试导入。批量处理和系统集成另行确认。
 
-[询问付费试做](mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A) · [a3152557994@gmail.com](mailto:a3152557994@gmail.com) · [3152557994@qq.com](mailto:3152557994@qq.com) · [公开讨论](https://github.com/wang-builds/cutword/discussions)
-
-也可直接发邮件给 [a3152557994@gmail.com](mailto:a3152557994@gmail.com)。公开讨论请用虚构台词，避免透露个人信息或未授权素材。
+[a3152557994@gmail.com](mailto:a3152557994@gmail.com?subject=CutWord%20口播试剪) · 先说说哪一步最费时间，不用先发视频。[看一条试剪会交付什么](docs/sample/pilot.md)
 
 ---
 
@@ -155,5 +135,4 @@ CutWord (Pure Swift 6.2 · Zero External Dependencies)
 
 ## 开源协议与自媒体分享说明
 
-本项目采用 [**MIT License**](LICENSE) 永久开源免费。  
-非常欢迎 **B 站 UP 主、抖音/小红书创作者、独立开发者周刊与技术社区** 实测、录屏分享或二次开发（附上本仓库链接 `https://github.com/wang-builds/cutword` 即可）。如果你遇到了特定方言或口误句式没被识别出来，欢迎直接提 Issue！
+[MIT 许可证](LICENSE) · 欢迎分享使用过程和改进建议。如果某句话剪错了，欢迎用虚构台词[告诉我发生了什么](https://github.com/wang-builds/cutword/issues/new)。请勿公开客户原片或联系方式。
