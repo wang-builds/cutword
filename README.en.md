@@ -14,6 +14,8 @@ Already have captions? Try the silent sample or load your own SRT or WebVTT. No 
 
 [![CutWord Web showing the correct departure time inside a partially cut translation](docs/media/cutword-web-en.png)](https://wang-builds.github.io/cutword/#en)
 
+New to retiming? [Practice five clicks in ClickDrill](https://wang-builds.github.io/clickdrill/cutword-en.html), then return to CutWord to export the sample captions.
+
 In the demo, “Let me start over” and the correct ferry departure share one English caption. Deleting the entire caption would lose the right answer. Click **Replay cut**, then **Export → Review captions** to keep the departure and drop the false start.
 
 The web editor exports retimed subtitles and a cut list for LosslessCut or FFmpeg. Use the Mac app below for speech recognition and direct MP4 export.
