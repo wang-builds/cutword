@@ -167,3 +167,4 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;padding:13px;
  .left,.summary{max-width:100%}
  .sheet{max-width:100%}
 }
+.syncLink{display:inline-block;margin-top:6px;font-weight:610;font-size:14px}

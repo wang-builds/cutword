@@ -6,7 +6,7 @@
 
 **Cut a false start by deleting a subtitle line. Keep both languages in sync.**
 
-[**Try it in the browser**](https://wang-builds.github.io/cutword/#en) · [Web editor guide](web/README.md) · [简体中文](README.md)
+[**Cut by transcript**](https://wang-builds.github.io/cutword/#en) · [**Retime captions for an existing edit**](https://wang-builds.github.io/cutword/sync.html#en) · [Mac app](https://github.com/wang-builds/cutword/releases/latest) · [简体中文](README.md)
 
 Already have captions? Try the silent sample or load your own SRT or WebVTT. No upload or signup. Save the single HTML file to work offline.
 
@@ -19,6 +19,14 @@ New to retiming? [Practice five clicks in ClickDrill](https://wang-builds.github
 In the demo, “Let me start over” and the correct ferry departure share one English caption. Deleting the entire caption would lose the right answer. Click **Replay cut**, then **Export → Review captions** to keep the departure and drop the false start.
 
 The web editor exports retimed subtitles and a cut list for LosslessCut or FFmpeg. Use the Mac app below for speech recognition and direct MP4 export.
+
+## Already finished the video?
+
+[Open the retiming tool](https://wang-builds.github.io/cutword/sync.html#en) with a LosslessCut keep list and up to two source subtitle tracks. The two languages can have different line breaks and cue timings. Check partial lines against your local video, then save separate subtitles and timing notes.
+
+[![The 3.5-second cut leaves a partial English caption. Review the remaining words before saving.](docs/media/cutword-sync-en.png)](https://wang-builds.github.io/cutword/sync.html#en)
+
+In the demo, choose **Keep text** and **Download ZIP**. The sample includes a suggested edit. With your own material you decide which words remain. Use [the actual kept ranges in seconds](web/README.md#use-a-keep-list) for straight cuts at normal speed and verify the joins before delivery.
 
 ## Native Mac app
 

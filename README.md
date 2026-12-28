@@ -6,7 +6,7 @@
 
 **剪掉一句口误，两种语言的字幕一起调时间。**
 
-[**打开网页版，直接试剪**](https://wang-builds.github.io/cutword/#zh) · [使用说明](web/README.md) · [English](README.en.md)
+[**按字幕剪视频**](https://wang-builds.github.io/cutword/#zh) · [**视频剪好了，给字幕对时**](https://wang-builds.github.io/cutword/sync.html#zh) · [Mac 版](https://github.com/wang-builds/cutword/releases/latest) · [English](README.en.md)
 
 有现成的 SRT 或 WebVTT 字幕就能用。免注册，素材留在本机。也可以把整个网页存成一个文件，断网再剪。
 
@@ -19,6 +19,14 @@
 第一次遇到这种情况？[用五步截图练一遍](https://wang-builds.github.io/clickdrill/cutword-zh.html)。练习由点练制作。做完可以直接回到剪字，用示例导出字幕。
 
 点**回看剪口**，再点**导出 → 先复核字幕**。删去英文里的口误，就能保留正确的时间和码头。网页版导出两份新字幕和剪辑清单，用 LosslessCut 或 FFmpeg 生成视频。
+
+## 已经有成片和原字幕？
+
+[打开字幕对时](https://wang-builds.github.io/cutword/sync.html#zh)。把 LosslessCut 导出的保留片段清单和原来的字幕放进去，分句不同的两轨会各自匹配。最后可以选一段本地成片，检查每个接缝。试用时不用准备文件。
+
+[![原片剪掉 3.5 秒，英文里保留九点出发这半句，时间从 2.300 秒开始](docs/media/cutword-sync.png)](https://wang-builds.github.io/cutword/sync.html#zh)
+
+示例点「确认保留」即可下载中英两份字幕和复核记录。处理自己的字幕时，半句话该留哪些字由你确认。只适合正常速度的直切。请用[实际保留的起止秒数](web/README.md#按清单给字幕对时)，并核对成片。两种用法均可下载单页离线使用。
 
 ## Mac 版 · 从语音识别到导出视频
 

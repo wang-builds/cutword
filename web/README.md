@@ -1,6 +1,6 @@
 # CutWord Web · 双语字幕剪辑
 
-[中文示例](https://wang-builds.github.io/cutword/#zh) · [English demo](https://wang-builds.github.io/cutword/#en) · [Single HTML file](../docs/index.html)
+[中文示例](https://wang-builds.github.io/cutword/#zh) · [English demo](https://wang-builds.github.io/cutword/#en) · [Editor](../docs/index.html) · [字幕对时 / Sync](../docs/sync.html)
 
 如果“重来”和下一句译文写在同一条字幕里，删掉“重来”的时间也无法判断该删几个英文词。剪字把这条译文单独挑出来，你可以改字、整条省略，或保留原文。复核后再导出。
 
@@ -22,6 +22,28 @@ Two Chinese cues cover the wrong departure and a false start. The English transl
 - Browser seeking is approximate. Keyframes, short segments, frame rates and source timestamps affect rendered cuts. Check sync before delivery. Long lists can be expensive to re-encode. Keep backups and test a short section first.
 - No server processing, analytics, account, external scripts or local persistence. The hosted page makes a normal request to GitHub Pages. Click **Save offline** to use the same HTML file without a connection. Use your own or authorized materials.
 
+## 按清单给字幕对时
+
+如果已经用其他软件剪好了视频，直接用[字幕对时](https://wang-builds.github.io/cutword/sync.html#zh)。点「下载示例原文件」可以拿到一份清单和两轨原字幕。示例里预填了正确的半句。导入自己的文件后，原文不做自动删词。
+
+1. 用 LosslessCut 的项目导出功能选择 **Times in seconds (CSV)**，也可用剪字导出的 `keep.csv`。每行是原片里的开始秒数、结束秒数和可选名称。请核实这是按播放顺序列出的**保留段**。反选删除段、帧数和秒数清单外观可能一样。
+2. 选择 CSV、原片主字幕和可选的第二轨，或直接粘贴。核对总长和区间。完整落在删除段的字幕消失，跨剪口的字幕逐句确认。保留部分分散在两段时分别核对。
+3. 可选本地成片回放接缝。下载的 ZIP 包含有内容的字幕轨和 `review.txt`。记录只列复核状态和时间信息。原始文件名、片段标签、字幕正文不会写入这份记录。请把字幕正文文件按原素材的隐私要求保存。
+
+## Use a keep list
+
+[Open CutWord Sync](https://wang-builds.github.io/cutword/sync.html#en) and use **Get sample files** for the original tracks and CSV. In [LosslessCut](https://github.com/mifi/lossless-cut/blob/master/docs/index.md), export the project as **Times in seconds (CSV)**. Supply the actual source intervals retained in the finished edit, in playback order. For example, keeping seconds 0–4 and 7–12 moves a cue at 9.250–10.250 to 6.250–7.250. A cue at 6–8 needs review at 4–5 seconds.
+
+```csv
+Start,End,Name
+0,4,Opening
+7,12,Second part
+```
+
+- CSV is UTF-8, comma-separated, at most 1 MB. The header is optional. Quoted labels are allowed. Tag columns need a matching header. Empty start means zero, empty end means a marker which is skipped. Adjacent ranges join without a cut. Reordered or repeated clips follow the list. Use seconds, not frame numbers or a deletion list. Check export boundaries, especially with keyframe snapping.
+- Limits are 10,000 intervals, at least 1 ms each, less than 100 hours total, 50,000 cues per input and output track, and 4 million UTF-16 code units of projected text per track. Timing is accumulated in microseconds and rounded at the output. Fragments rounded to zero are skipped and counted.
+- Use normal-speed hard cuts without added material. Optional local playback compares duration and lets you check joins. Equal lengths alone do not establish sync. ZIPs include separate nonempty tracks and a review log. The log omits source filenames, clip labels and dialogue. Captions still contain your text.
+
 ## Build and test
 
 From the repository root, use Python 3.9+ and Node.js 18+ without installing any packages.
@@ -31,10 +53,11 @@ python3 -IB web/build.py
 node web/engine.test.cjs
 node web/bundle.test.cjs
 node web/exports.test.cjs
-git diff --exit-code -- docs/index.html
+node web/retime.test.cjs
+git diff --exit-code -- docs/index.html docs/sync.html
 ```
 
-The last command checks that the published page matches the source. Open `docs/index.html` in a modern browser. For optional integration tests use a writable scratch directory, the system `unzip` utility and a zero-based 30 fps H.264/AAC sample of at least 22 seconds with FFmpeg and ffprobe installed.
+The last command checks that both published pages match the source. Open `docs/index.html` or `docs/sync.html` in a modern browser. For optional integration tests use a writable scratch directory, the system `unzip` utility and a zero-based 30 fps H.264/AAC sample of at least 22 seconds with FFmpeg and ffprobe installed.
 
 ```sh
 node web/bundle.test.cjs ./scratch

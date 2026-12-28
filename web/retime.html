@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剪字 · 用保留片段给双语字幕重新对时 | CutWord</title>
+<meta name="description" content="视频已经剪好？用 LosslessCut 的保留片段 CSV 同步两轨 SRT 或 WebVTT 字幕，逐句核对跨剪口译文。Retime existing captions after a video edit, in either language, offline.">
+<meta property="og:title" content="剪完视频，原来的双语字幕怎么对上？ · CutWord">
+<meta property="og:description" content="Use a keep list to retime two SRT or VTT files. Review partial captions before saving. 免费，免登录，文件留在本地。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wang-builds.github.io/cutword/sync.html">
+<meta property="og:image" content="https://wang-builds.github.io/cutword/media/cutword-sync.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<style>/* CSS */</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4b45e6"/><path d="M8 10h12l-3 4H8zm0 8h6l-3 4H8zm11 0h5v4h-8z" fill="#fff"/><path d="M24 7 12 25" stroke="#c6ff77" stroke-width="2.6"/></svg>CutWord <small>SYNC</small></div>
+  <nav class="row"><a id="home" data-t="home" href="https://wang-builds.github.io/cutword/" target="_blank" rel="noopener noreferrer"></a><button class="plain" id="lang">English</button><a id="repo" href="https://github.com/wang-builds/cutword" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="intro">
+  <div><h1 data-t="title">视频剪好了，把字幕对回去。</h1><p data-t="sub">导入保留片段 CSV 和原字幕，同时重排两轨时间。无需上传视频。</p></div>
+  <div class="row"><button class="plain" id="demo" data-t="demo"></button><button id="open" data-t="open"></button></div>
+ </section>
+ <section class="work">
+  <section class="timeline" aria-labelledby="job">
+   <div class="spread"><h2 id="job"></h2><span class="capsule" id="jobTag"></span></div>
+   <div id="cutMap"></div>
+   <p id="story"></p>
+   <div id="detailsLine" class="spread">
+    <button id="parts" data-t="parts"></button><button id="example" data-t="example"></button>
+   </div>
+  </section>
+  <section class="reviewBox" aria-labelledby="pendingTitle">
+   <div class="spread"><h2 id="pendingTitle" data-t="review"></h2><span id="counter"></span></div>
+   <div id="reviewPanel">
+    <div class="spread"><strong id="trackName"></strong><div class="row"><button id="back" class="mini">←</button><span id="index"></span><button id="forward" class="mini">→</button></div></div>
+    <div id="times" class="digits"></div>
+    <p id="before" dir="auto"></p>
+    <div class="spread editLabel"><label for="after" data-t="keep"></label><button id="hint" data-t="hint" class="text"></button></div>
+    <textarea id="after" rows="2" dir="auto" maxlength="40000" spellcheck="false"></textarea>
+    <div id="actions" class="spread">
+     <button class="plain" id="omit" data-t="omit"></button>
+     <div class="row"><button class="plain" id="undo" data-t="undo"></button><button id="accept" data-t="accept"></button></div>
+    </div>
+   </div>
+   <div id="ready" hidden>
+    <p id="conclusion"></p><p class="dim" id="summary"></p>
+    <div class="row"><button id="revisit" class="soft" data-t="revisit"></button><button id="go" data-t="go"></button></div>
+   </div>
+   <p id="err" class="error" role="alert" hidden></p>
+  </section>
+ </section>
+ <section class="panel" id="result">
+  <div class="spread tools">
+   <h2 data-t="result"></h2>
+   <div class="row">
+    <label for="format" class="sr" data-t="format"></label><select id="format"><option value="srt">SRT</option><option value="vtt">WebVTT</option></select>
+    <button id="pack"></button>
+   </div>
+  </div>
+  <div class="spread note"><span id="limits"></span><div id="singles" class="row"></div></div>
+  <p class="dim" id="status" role="status" hidden></p>
+  <p id="notes" hidden></p>
+  <div id="extra" hidden>
+   <div class="spread"><h3 data-t="movieLabel"></h3><button id="detach" class="plain" data-t="detach"></button></div>
+   <video id="movie" controls playsinline preload="metadata"></video>
+   <div id="playing" aria-live="off"></div>
+   <div class="spread"><span id="check" role="status"></span><button id="join" data-t="join" class="soft"></button></div>
+  </div>
+  <div class="spread tabs"><div class="row" id="tracks"></div><label class="pick" id="addMovie"><input id="movieFile" type="file" accept="video/*,.mov,.mp4,.webm"><span data-t="movie"></span></label></div>
+  <div id="lines" aria-live="off"></div>
+  <div class="spread end"><span id="count"></span><div class="row"><button id="prevPage" class="mini" data-t="prev"></button><button id="nextPage" class="mini" data-t="next"></button></div></div>
+ </section>
+ <aside class="offer">
+  <div><h2 data-t="need"></h2><p data-t="offer"></p></div>
+  <button id="talk" class="soft" data-t="talk"></button>
+ </aside>
+ <details class="guide"><summary data-t="guide"></summary><div id="guideText"></div></details>
+ <footer><div class="row"><a id="issues" href="https://github.com/wang-builds/cutword/issues/new?template=retime.md" target="_blank" rel="noopener noreferrer" data-t="feedback"></a><button id="share" class="text" data-t="share"></button></div><a id="offline" download="CutWord-Sync.html" href="./sync.html" data-t="offline"></a></footer>
+ <div id="copied" role="status" hidden></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="spread"><h2 id="dialogTitle"></h2><button id="close" class="plain">×</button></div>
+ <div id="contents"></div><p id="warning" role="alert" class="error" hidden></p>
+</dialog>
+<noscript>请启用 JavaScript。 Enable JavaScript to use CutWord.</noscript>
+<script>/* JS */</script>
+</body></html>

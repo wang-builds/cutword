@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id);
 let en=location.hash==='#en'||(location.hash!=='#zh'&&!navigator.language.toLowerCase().startsWith('zh'));
 const t=(zh,english)=>en?english:zh;
 const labels={
+ sync:['已剪好视频？按保留清单给字幕对时 →','Already cut the video? Retime subtitles from a keep list →'],
  title:['剪掉口误，两轨字幕同步。','Cut a line. Keep both tracks in sync.'],
  sub:['用已有字幕剪视频，先在本机预览，再导出字幕和剪辑清单。','Edit from existing subtitles. Preview locally, then export timed captions and a cut list.'],
  demo:['重载示例','Load demo'],import:['导入文件','Import files'],share:['复制示例链接','Copy demo link'],
@@ -16,12 +17,6 @@ const labels={
  limit:['视频和字幕都留在你的浏览器。网页不转写语音，也不直接生成视频。成片用 LosslessCut 或 FFmpeg 导出。','Your files stay in this browser. No transcription or video rendering here. Finish the cut with LosslessCut or FFmpeg.'],
  details:['如何从字幕剪出成片？','How do I finish the video?'],contact:['合作联系','Work with me'],offline:['保存离线版 ↓','Save offline ↓'],feedback:['反馈问题 ↗','Report a bug ↗']
 };
-const demo=()=>({
- a:[[0,2300,'这趟船每天只开一班。'],[2300,4300,'早上八点，从南码头出发。'],[4300,5800,'不对，重来。'],[5800,8700,'早上九点，从北码头出发。'],[9000,11600,'上船以后，记得往左看。'],[11800,14500,'灯塔就在海湾的尽头。']].map(cue),
- b:[[0,2300,'There’s only one ferry a day.'],[2300,4300,'It leaves the south pier at eight.'],[4300,8800,'Wait, let me start over. Nine a.m. from the north pier.'],[9000,11600,'Look to your left when you board.'],[11800,14500,'The lighthouse is at the end of the bay.']].map(cue),
- duration:15000,cuts:new Set([1,2]),sample:true,estimated:false,name:'',url:'',reviews:new Map()
-});
-function cue([start,end,text]){return {start,end,text}}
 let project=demo(),plan,historyStack=[],rows=[],reviewList=[],selected=true,playing=false,position=0,raf=0,lastTick=0,loadId=0;
 let active=-1,segment=0,page=0,playToken=0,previewFrames,chapterEnds,previewRows,primaryRows;
 const pageSize=100,video=$('video'),modal=$('modal');
@@ -48,6 +43,7 @@ modal.addEventListener('cancel',e=>{if(!canLeaveReview())e.preventDefault()});
 modal.addEventListener('close',()=>{loadId++});
 function translate(){
  document.documentElement.lang=en?'en':'zh-CN';
+ $('sync').href='https://wang-builds.github.io/cutword/sync.html#'+(en?'en':'zh');
  document.title=t('剪字网页版 · 双语字幕剪辑','CutWord Web · Bilingual transcript cutter');
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(...labels[el.dataset.i]));
  text('lang',t('English','中文'));text('by',t('剪字 · 贺洋','CutWord by Yang He'));
