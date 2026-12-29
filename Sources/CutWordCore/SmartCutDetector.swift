@@ -87,9 +87,10 @@ public enum SmartCutDetector {
             }
         }
 
-        // 1. Group tokens into natural spoken clauses (using punctuation, acoustic silences, and retake cues)
+        // 1. Group tokens into natural spoken clauses (using punctuation, acoustic silences, and gaps)
         var clauses: [TranscriptClause] = []
         var currentIndices: [Int] = []
+        var clauseText = ""
         let sentenceBreakChars = CharacterSet(charactersIn: "。！？；，,.!?;…")
 
         for i in 0..<annotated.count {
@@ -105,22 +106,20 @@ public enum SmartCutDetector {
                 if gap >= 0.34 || hasAcousticBreak {
                     clauses.append(makeClause(indices: currentIndices, tokens: annotated))
                     currentIndices.removeAll(keepingCapacity: true)
+                    clauseText = ""
                 }
             }
             currentIndices.append(i)
             let scalars = tok.text.unicodeScalars
-            let runningPlain = currentIndices
-                .map { annotated[$0].text }
-                .joined()
-                .unicodeScalars
-                .filter { !sentenceBreakChars.contains($0) && !CharacterSet.whitespacesAndNewlines.contains($0) }
-                .map(String.init)
-                .joined()
-
-            let hitRetakeEnd = retakeInterjections.contains { runningPlain.hasSuffix($0) }
-            if scalars.contains(where: { sentenceBreakChars.contains($0) }) || hitRetakeEnd {
+            // Do not split "这段剪掉以后…" on a cue that might be dialogue.
+            // A false start can run into the next take without a pause. Keep
+            // that boundary tentative until we compare both takes below.
+            clauseText += tok.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            let joined = clauseText.hasSuffix(joinedCue) && clauseText != joinedCue
+            if scalars.contains(where: { sentenceBreakChars.contains($0) }) || joined {
                 clauses.append(makeClause(indices: currentIndices, tokens: annotated))
                 currentIndices.removeAll(keepingCapacity: true)
+                clauseText = ""
             }
         }
         if !currentIndices.isEmpty {
@@ -128,11 +127,15 @@ public enum SmartCutDetector {
         }
 
         // 2. Detect standalone/compound filler clauses, explicit retake clauses & isolated hesitation tokens
+        var restartCues = Set<Int>()
         for cIdx in 0..<clauses.count {
             let plain = normalizedPlainText(clause: clauses[cIdx], tokens: annotated)
             if plain.isEmpty { continue }
 
-            if retakeInterjections.contains(where: { plain.hasSuffix($0) || (plain.contains($0) && plain.count <= 12) }) {
+            let line = instructionText(clauses[cIdx], tokens: annotated)
+            let standalone = retakeInterjections.contains(line)
+            if standalone || isJoinedRestart(line, at: cIdx, clauses: clauses, tokens: annotated) {
+                if standalone { restartCues.insert(cIdx) }
                 clauses[cIdx].autoReason = .ngRepeat
                 for tIdx in clauses[cIdx].tokenIndices {
                     annotated[tIdx].autoCutReason = .ngRepeat
@@ -191,7 +194,7 @@ public enum SmartCutDetector {
             // or hesitation, and preserve the bridge's own classification.
             var j = i + 1
             guard j < clauses.count else { continue }
-            let restartCue = clauses[j].autoReason == .ngRepeat
+            let restartCue = restartCues.contains(j)
             if restartCue || clauses[j].autoReason == .filler { j += 1 }
             guard j < clauses.count, clauses[j].autoReason == nil,
                   clauses[j].start - clauses[i].end <= 5.5 else { continue }
@@ -388,6 +391,30 @@ public enum SmartCutDetector {
     private static func spokenText(_ clause: TranscriptClause, tokens: [WordToken]) -> String {
         clause.tokenIndices.map { tokens[$0].text }.joined()
             .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    private static let joinedCue = "不对重来"
+
+    private static func instructionText(_ clause: TranscriptClause, tokens: [WordToken]) -> String {
+        // Keep words around a cue, including negations and quotes. A question
+        // about editing is not an instruction to remove the previous take.
+        return spokenText(clause, tokens: tokens)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "。！；，,.!;…").union(.whitespacesAndNewlines))
+    }
+
+    private static func isJoinedRestart(
+        _ line: String, at index: Int, clauses: [TranscriptClause], tokens: [WordToken]
+    ) -> Bool {
+        // Speech recognition sometimes attaches “不对重来” to the end of a
+        // false start. Only accept this if the next take really restarts it.
+        let clause = clauses[index]
+        guard line.hasSuffix(joinedCue), index + 1 < clauses.count else { return false }
+        let next = clauses[index + 1]
+        guard next.start - clause.end <= 5.5 else { return false }
+        let prefix = Array(phoneticNormalized(clause: clause, tokens: tokens).dropLast(joinedCue.count))
+        let restart = phoneticNormalized(clause: next, tokens: tokens)
+        return prefix.count >= 4 && restart.starts(with: prefix.prefix(4))
+            && isLikelyNGRetake(earlier: prefix, later: restart)
     }
 
     private static func normalizedPlainText(clause: TranscriptClause, tokens: [WordToken]) -> String {
