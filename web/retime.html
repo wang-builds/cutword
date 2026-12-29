@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>剪字 · 用保留片段给双语字幕重新对时 | CutWord</title>
-<meta name="description" content="视频已经剪好？用 LosslessCut 的保留片段 CSV 同步两轨 SRT 或 WebVTT 字幕，逐句核对跨剪口译文。Retime existing captions after a video edit, in either language, offline.">
-<meta property="og:title" content="剪完视频，原来的双语字幕怎么对上？ · CutWord">
-<meta property="og:description" content="Use a keep list to retime two SRT or VTT files. Review partial captions before saving. 免费，免登录，文件留在本地。">
+<title>剪字 CutWord · 剪完视频，字幕怎么对齐？ | 贺洋 Yang He</title>
+<link rel="canonical" href="https://wang-builds.github.io/cutword/sync.html">
+<meta name="author" content="贺洋 / Yang He">
+<link rel="author" href="https://wang-builds.github.io/portfolio/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Wang Builds · 贺洋">
 <meta property="og:url" content="https://wang-builds.github.io/cutword/sync.html">
+<meta property="og:title" content="剪字 CutWord · 剪完视频，字幕怎么对齐？ | 贺洋 Yang He">
+<meta property="og:description" content="用保留片段给两轨字幕重新对时，跨剪口的半句由你确认。Retime two subtitle tracks after a cut, right in your browser.">
 <meta property="og:image" content="https://wang-builds.github.io/cutword/media/cutword-sync.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="591">
+<meta property="og:image:alt" content="剪字对时示例显示两条字幕轨，提醒核对跨剪口的译文。">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="剪字 CutWord · 剪完视频，字幕怎么对齐？ | 贺洋 Yang He">
+<meta name="twitter:description" content="用保留片段给两轨字幕重新对时，跨剪口的半句由你确认。Retime two subtitle tracks after a cut, right in your browser.">
+<meta name="twitter:image" content="https://wang-builds.github.io/cutword/media/cutword-sync.png">
+<meta name="twitter:image:alt" content="剪字对时示例显示两条字幕轨，提醒核对跨剪口的译文。">
+<meta name="description" content="视频已经剪好？用 LosslessCut 的保留片段 CSV 同步两轨 SRT 或 WebVTT 字幕，逐句核对跨剪口译文。Retime existing captions after a video edit, in either language, offline.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <style>/* CSS */</style>
@@ -82,7 +93,7 @@
   <button id="talk" class="soft" data-t="talk"></button>
  </aside>
  <details class="guide"><summary data-t="guide"></summary><div id="guideText"></div></details>
- <footer><div class="row"><a href="https://github.com/a3152557994-ship-it" target="_blank" rel="noopener noreferrer" data-t="by"></a><a id="issues" href="https://github.com/wang-builds/cutword/issues/new?template=retime.md" target="_blank" rel="noopener noreferrer" data-t="feedback"></a><button id="share" class="text" data-t="share"></button></div><a id="offline" download="CutWord-Sync.html" href="./sync.html" data-t="offline"></a></footer>
+ <footer><div class="row"><a href="https://github.com/a3152557994-ship-it" target="_blank" rel="noopener noreferrer" data-t="by"></a><a id="issues" href="https://github.com/wang-builds/cutword/issues/new?template=retime.md" target="_blank" rel="noopener noreferrer" data-t="feedback"></a><button id="shareDemo" class="text" type="button" data-t="shareDemo" hidden></button><button id="share" class="text" data-t="share"></button></div><a id="offline" download="CutWord-Sync.html" href="./sync.html" data-t="offline"></a></footer>
  <div id="copied" role="status" hidden></div>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle">

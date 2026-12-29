@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="CutWord Web · 剪掉口误，两轨字幕同步">
-<meta property="og:description" content="Try a bilingual edit in your browser. No signup, no uploads. 用已校对的双语字幕剪视频，自动找出剪到半句的地方。">
+<title>剪字 CutWord · 按字幕剪口播 | 贺洋 Yang He</title>
+<link rel="canonical" href="https://wang-builds.github.io/cutword/">
+<meta name="author" content="贺洋 / Yang He">
+<link rel="author" href="https://wang-builds.github.io/portfolio/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Wang Builds · 贺洋">
 <meta property="og:url" content="https://wang-builds.github.io/cutword/">
+<meta property="og:title" content="剪字 CutWord · 按字幕剪口播 | 贺洋 Yang He">
+<meta property="og:description" content="删一句口误，两轨字幕一起对时。用浏览器试剪，不用注册，不用上传。Cut a false start and keep bilingual subtitles in sync.">
 <meta property="og:image" content="https://wang-builds.github.io/cutword/media/cutword-web.png">
-<meta property="og:image:alt" content="CutWord Web showing a ferry story with one translation crossing the cut">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="1057">
+<meta property="og:image:alt" content="剪字中删除口误后，逐句核对两种语言的字幕。">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="剪字 CutWord · 按字幕剪口播 | 贺洋 Yang He">
+<meta name="twitter:description" content="删一句口误，两轨字幕一起对时。用浏览器试剪，不用注册，不用上传。Cut a false start and keep bilingual subtitles in sync.">
+<meta name="twitter:image" content="https://wang-builds.github.io/cutword/media/cutword-web.png">
+<meta name="twitter:image:alt" content="剪字中删除口误后，逐句核对两种语言的字幕。">
 <meta name="description" content="CutWord Web 剪字 · Cut video by removing subtitle lines. Retime two SRT or WebVTT tracks, review clipped captions and export LosslessCut CSV or FFmpeg instructions. 本地双语字幕剪辑。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>剪字 · CutWord Web</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
 :root{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--ink:#181b31;--muted:#5f6378;--border:#dfe0ea;--blue:#4942df;--soft:#eeedff;--red:#be3947;color:var(--ink);background:#f5f6fa}
@@ -176,7 +186,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;padding:13px;
 #contents .review{overflow-wrap:anywhere;white-space:pre-wrap}
 #rail i{border-right:0;flex-shrink:0}
 .extra{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
-#share{color:var(--blue);padding-inline:0}
+#share,#shareDemo{color:var(--blue);padding-inline:0}
+#shareDemo:not([hidden]){margin-inline-start:auto;margin-inline-end:8px}
 @media(max-width:460px){
  .controls>.row{flex-wrap:wrap}
  .guide{flex-wrap:wrap}
@@ -282,6 +293,7 @@ SOFTWARE.
  </div>
  <p class="limit" data-i="limit"></p>
  <div class="extra"><details id="help"><summary data-i="details"></summary><div id="instructions"></div></details>
+ <button type="button" class="plain" id="shareDemo" data-i="shareDemo" hidden></button>
  <button type="button" id="share" class="plain" data-i="share"></button></div>
 </main>
 <footer class="wrap"><div class="row"><a id="by" href="https://github.com/a3152557994-ship-it" target="_blank" rel="noopener noreferrer"></a><a id="caseNote" href="https://wang-builds.github.io/portfolio/notes/cut/" target="_blank" rel="noopener noreferrer"></a><a href="mailto:a3152557994@gmail.com?subject=CutWord%20Web" data-i="contact"></a></div><div class="row"><a href="./index.html" id="offline" download="CutWord-Web.html" data-i="offline"></a><a href="https://github.com/wang-builds/cutword/issues/new" data-i="feedback" target="_blank" rel="noopener noreferrer"></a></div></footer>
@@ -649,11 +661,46 @@ function cue([start,end,text]){return {start,end,text}}
 
 ;
 'use strict';
+// Do not accept a project, the current address, or any free-form text here.
+// Links work even when the standalone editor was opened as a local file.
+function setupDemoShare(button, english, sync) {
+  button.hidden = typeof navigator.share !== 'function';
+  if (button.hidden) return;
+  const title = english ? 'CutWord by Yang He' : '剪字 CutWord · 贺洋';
+  const text = english
+    ? (sync
+      ? 'A line straddles a cut. Which words should stay? Try retiming two caption tracks with CutWord by Yang He.'
+      : 'Cut a false start without losing the correct departure time. Try a bilingual edit with CutWord by Yang He.')
+    : (sync
+      ? '一句译文横跨剪口，哪几个字该留？试试贺洋做的剪字，用现成片段把两轨字幕对回去。'
+      : '删掉一句口误，别把正确的发船时间也删了。试试贺洋做的剪字，按字幕剪一段双语口播。');
+  const url = 'https://wang-builds.github.io/cutword/' +
+    (sync ? 'sync.html' : '') + (english ? '#en' : '#zh');
+  button.title = english
+    ? 'Share a public demo only. No edits, files, or subtitles.'
+    : '只分享公开示例，不含你的文件、字幕和修改。';
+  button.onclick = async () => {
+    try {
+      await navigator.share({title, text, url});
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      // Don't silently write to a clipboard if the system share sheet is blocked.
+      button.hidden = true;
+      const copy = document.getElementById('share');
+      copy.focus();
+      copy.textContent = english ? 'Copy demo link instead' : '改用复制示例链接';
+    }
+  };
+}
+
+;
+'use strict';
 // The sample and the user's project stay in memory. No remote media, storage or analytics.
 const $=id=>document.getElementById(id);
 let en=location.hash==='#en'||(location.hash!=='#zh'&&!navigator.language.toLowerCase().startsWith('zh'));
 const t=(zh,english)=>en?english:zh;
 const labels={
+ shareDemo:['分享公开示例','Share demo'],
  sync:['已剪好视频？按保留清单给字幕对时 →','Already cut the video? Retime subtitles from a keep list →'],
  title:['剪掉口误，两轨字幕同步。','Cut a line. Keep both tracks in sync.'],
  sub:['用已有字幕剪视频，先在本机预览，再导出字幕和剪辑清单。','Edit from existing subtitles. Preview locally, then export timed captions and a cut list.'],
@@ -694,7 +741,8 @@ modal.addEventListener('close',()=>{loadId++});
 function translate(){
  document.documentElement.lang=en?'en':'zh-CN';
  $('sync').href='https://wang-builds.github.io/cutword/sync.html#'+(en?'en':'zh');
- document.title=t('剪字网页版 · 双语字幕剪辑','CutWord Web · Bilingual transcript cutter');
+ document.title=t('剪字 · 双语字幕剪辑 | 贺洋','CutWord Web · Bilingual transcript cutter | Yang He');
+ setupDemoShare($('shareDemo'),en,false);
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(...labels[el.dataset.i]));
  text('lang',t('English','中文'));text('by',t('剪字 · 贺洋','CutWord by Yang He'));
  text('caseNote',t('听到了“别”，怎么还剪了？ ↗','Discuss a tricky cut ↗'));

@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="CutWord Web · 剪掉口误，两轨字幕同步">
-<meta property="og:description" content="Try a bilingual edit in your browser. No signup, no uploads. 用已校对的双语字幕剪视频，自动找出剪到半句的地方。">
+<title>剪字 CutWord · 按字幕剪口播 | 贺洋 Yang He</title>
+<link rel="canonical" href="https://wang-builds.github.io/cutword/">
+<meta name="author" content="贺洋 / Yang He">
+<link rel="author" href="https://wang-builds.github.io/portfolio/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Wang Builds · 贺洋">
 <meta property="og:url" content="https://wang-builds.github.io/cutword/">
+<meta property="og:title" content="剪字 CutWord · 按字幕剪口播 | 贺洋 Yang He">
+<meta property="og:description" content="删一句口误，两轨字幕一起对时。用浏览器试剪，不用注册，不用上传。Cut a false start and keep bilingual subtitles in sync.">
 <meta property="og:image" content="https://wang-builds.github.io/cutword/media/cutword-web.png">
-<meta property="og:image:alt" content="CutWord Web showing a ferry story with one translation crossing the cut">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="1057">
+<meta property="og:image:alt" content="剪字中删除口误后，逐句核对两种语言的字幕。">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="剪字 CutWord · 按字幕剪口播 | 贺洋 Yang He">
+<meta name="twitter:description" content="删一句口误，两轨字幕一起对时。用浏览器试剪，不用注册，不用上传。Cut a false start and keep bilingual subtitles in sync.">
+<meta name="twitter:image" content="https://wang-builds.github.io/cutword/media/cutword-web.png">
+<meta name="twitter:image:alt" content="剪字中删除口误后，逐句核对两种语言的字幕。">
 <meta name="description" content="CutWord Web 剪字 · Cut video by removing subtitle lines. Retime two SRT or WebVTT tracks, review clipped captions and export LosslessCut CSV or FFmpeg instructions. 本地双语字幕剪辑。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>剪字 · CutWord Web</title>
 <link rel="icon" href="data:,">
 <style>/* CSS */</style>
 </head>
@@ -58,6 +68,7 @@
  </div>
  <p class="limit" data-i="limit"></p>
  <div class="extra"><details id="help"><summary data-i="details"></summary><div id="instructions"></div></details>
+ <button type="button" class="plain" id="shareDemo" data-i="shareDemo" hidden></button>
  <button type="button" id="share" class="plain" data-i="share"></button></div>
 </main>
 <footer class="wrap"><div class="row"><a id="by" href="https://github.com/a3152557994-ship-it" target="_blank" rel="noopener noreferrer"></a><a id="caseNote" href="https://wang-builds.github.io/portfolio/notes/cut/" target="_blank" rel="noopener noreferrer"></a><a href="mailto:a3152557994@gmail.com?subject=CutWord%20Web" data-i="contact"></a></div><div class="row"><a href="./index.html" id="offline" download="CutWord-Web.html" data-i="offline"></a><a href="https://github.com/wang-builds/cutword/issues/new" data-i="feedback" target="_blank" rel="noopener noreferrer"></a></div></footer>

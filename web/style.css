@@ -160,7 +160,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;padding:13px;
 #contents .review{overflow-wrap:anywhere;white-space:pre-wrap}
 #rail i{border-right:0;flex-shrink:0}
 .extra{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
-#share{color:var(--blue);padding-inline:0}
+#share,#shareDemo{color:var(--blue);padding-inline:0}
+#shareDemo:not([hidden]){margin-inline-start:auto;margin-inline-end:8px}
 @media(max-width:460px){
  .controls>.row{flex-wrap:wrap}
  .guide{flex-wrap:wrap}

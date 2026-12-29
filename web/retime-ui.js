@@ -31,6 +31,7 @@ const labels = {
  talk:['找贺洋聊字幕校对','Discuss a project with Yang'],
  guide:['清单从哪里导出？时间对不上怎么办？','Where do I get a keep list? What if captions still drift?'],
  share:['复制公开示例链接','Copy demo link'],
+ shareDemo:['分享公开示例','Share demo'],
  offline:['保存离线网页 ↓','Save offline copy ↓'],
  by:['剪字 · 贺洋','CutWord by Yang He'],
  feedback:['用虚构例子反馈问题 ↗','Report an issue with dummy data ↗']
@@ -151,7 +152,8 @@ function setJob(next) {
 }
 function translate() {
   document.documentElement.lang = en?'en':'zh-CN';
-  document.title = t('剪字 · 剪辑后同步双语字幕','CutWord · Retime captions after a cut');
+  document.title = t('剪字 · 剪辑后同步双语字幕 | 贺洋','CutWord · Retime captions after a cut | Yang He');
+  setupDemoShare($('shareDemo'), en, true);
   document.querySelectorAll('[data-t]').forEach(el => {
     el.textContent = t(...labels[el.dataset.t]);
   });

@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id);
 let en=location.hash==='#en'||(location.hash!=='#zh'&&!navigator.language.toLowerCase().startsWith('zh'));
 const t=(zh,english)=>en?english:zh;
 const labels={
+ shareDemo:['分享公开示例','Share demo'],
  sync:['已剪好视频？按保留清单给字幕对时 →','Already cut the video? Retime subtitles from a keep list →'],
  title:['剪掉口误，两轨字幕同步。','Cut a line. Keep both tracks in sync.'],
  sub:['用已有字幕剪视频，先在本机预览，再导出字幕和剪辑清单。','Edit from existing subtitles. Preview locally, then export timed captions and a cut list.'],
@@ -44,7 +45,8 @@ modal.addEventListener('close',()=>{loadId++});
 function translate(){
  document.documentElement.lang=en?'en':'zh-CN';
  $('sync').href='https://wang-builds.github.io/cutword/sync.html#'+(en?'en':'zh');
- document.title=t('剪字网页版 · 双语字幕剪辑','CutWord Web · Bilingual transcript cutter');
+ document.title=t('剪字 · 双语字幕剪辑 | 贺洋','CutWord Web · Bilingual transcript cutter | Yang He');
+ setupDemoShare($('shareDemo'),en,false);
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(...labels[el.dataset.i]));
  text('lang',t('English','中文'));text('by',t('剪字 · 贺洋','CutWord by Yang He'));
  text('caseNote',t('听到了“别”，怎么还剪了？ ↗','Discuss a tricky cut ↗'));

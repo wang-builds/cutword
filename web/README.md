@@ -7,7 +7,7 @@
 1. 选一份已经校对过的 SRT 或基础 WebVTT，再选一份时间基准相同、分句可以不同的译文。视频可选。仅有字幕时可补填原片总秒数，保留没有台词的片尾。
 2. 剪掉主字幕对应的时间段。点时间定位，切换「原片」与「剪后」核对。用「回看剪口」轮流检查。调整剪口会重置已经确认的复核，误操作可点「撤销」。
 3. 用导出的 `keep.csv` 在 LosslessCut 导入原片的保留片段，按顺序合并。也可以按压缩包里的 `README.txt` 用 FFmpeg 重新编码。最后在剪后视频上加载新字幕，检查每个转场。网页只负责预览与导出字幕和剪辑清单。
-4. 下载离线版后可直接打开 HTML。只需分发这一个文件。视频、字幕、剪辑记录留在浏览器内存中，刷新会清空。分享示例只复制固定链接。请勿在公开反馈中上传私人素材。
+4. 下载离线版后可直接打开 HTML。只需分发这一个文件。视频、字幕、剪辑记录留在浏览器内存中，刷新会清空。「复制示例链接」只复制固定网址。支持系统分享的浏览器还可以选「分享公开示例」，内容限于示例网址和固定介绍。请勿在公开反馈中上传私人素材。
 
 ## Try the ferry edit
 
@@ -54,6 +54,7 @@ node web/engine.test.cjs
 node web/bundle.test.cjs
 node web/exports.test.cjs
 node web/retime.test.cjs
+node web/share.test.cjs
 git diff --exit-code -- docs/index.html docs/sync.html
 ```
 

@@ -4,7 +4,7 @@ from pathlib import Path
 web = Path(__file__).resolve().parent
 root = web.parent
 read = lambda filename: (web / filename).read_text(encoding="utf-8")
-scripts = ("engine.js", "exports.js", "bundle.js", "ferry.js", "app.js", "files.js")
+scripts = ("engine.js", "exports.js", "bundle.js", "ferry.js", "share.js", "app.js", "files.js")
 code = "\n;\n".join(map(read, scripts))
 assert "</script" not in code.lower()
 page = read("page.html")
@@ -22,7 +22,7 @@ print(f"docs/index.html: {target.stat().st_size} bytes")
 # A separately downloadable editor for people who already have a cut list.
 sync = read("retime.html")
 sync_js = "\n;\n".join(map(read, ("engine.js", "exports.js", "bundle.js", "ferry.js",
-                                 "retime.js", "retime-ui.js")))
+                                 "retime.js", "share.js", "retime-ui.js")))
 assert "</script" not in sync_js.lower()
 for marker, value in (("/* CSS */", read("retime.css")), ("/* JS */", sync_js)):
     assert sync.count(marker) == 1
