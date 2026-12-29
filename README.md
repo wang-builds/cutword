@@ -20,6 +20,8 @@
 
 点**回看剪口**，再点**导出 → 先复核字幕**。删去英文里的口误，就能保留正确的时间和码头。网页版导出两份新字幕和剪辑清单，用 LosslessCut 或 FFmpeg 生成视频。
 
+**[贺洋的挑错本](https://wang-builds.github.io/portfolio/notes/cut/)**　录音里明明说了“别把这段掐掉”，为什么前面报的价也没了？[看同一条合成录音的两次导出](docs/sample/negation.md)。这是 Mac 版源码里的修复，现有安装包没换。
+
 ## 已经有成片和原字幕？
 
 [打开字幕对时](https://wang-builds.github.io/cutword/sync.html#zh)。把 LosslessCut 导出的保留片段清单和原来的字幕放进去，分句不同的两轨会各自匹配。最后可以选一段本地成片，检查每个接缝。试用时不用准备文件。
@@ -40,7 +42,7 @@
 
 我把重录判断改得保守了一点。没有明确的重录口令时，完整的重复句会留下来，你得多看一遍。[看这次测试的四处误判和修改前后对照](docs/sample/speech.md)。
 
-[看中文样片的剪切记录](docs/sample/README.md) · [说说你遇到的误剪](https://github.com/wang-builds/cutword/discussions) · [找我试剪一条口播](docs/sample/pilot.md)
+[看中文样片的剪切记录](docs/sample/README.md) · [出一道容易误剪的台词题](https://github.com/wang-builds/cutword/discussions/1) · [找我试剪一条口播](docs/sample/pilot.md)
 
 ---
 

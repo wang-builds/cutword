@@ -284,7 +284,7 @@ SOFTWARE.
  <div class="extra"><details id="help"><summary data-i="details"></summary><div id="instructions"></div></details>
  <button type="button" id="share" class="plain" data-i="share"></button></div>
 </main>
-<footer class="wrap"><div class="row"><span id="by"></span><a href="mailto:a3152557994@gmail.com?subject=CutWord%20Web" data-i="contact"></a></div><div class="row"><a href="./index.html" id="offline" download="CutWord-Web.html" data-i="offline"></a><a href="https://github.com/wang-builds/cutword/issues/new" data-i="feedback" target="_blank" rel="noopener noreferrer"></a></div></footer>
+<footer class="wrap"><div class="row"><a id="by" href="https://github.com/a3152557994-ship-it" target="_blank" rel="noopener noreferrer"></a><a id="caseNote" href="https://wang-builds.github.io/portfolio/notes/cut/" target="_blank" rel="noopener noreferrer"></a><a href="mailto:a3152557994@gmail.com?subject=CutWord%20Web" data-i="contact"></a></div><div class="row"><a href="./index.html" id="offline" download="CutWord-Web.html" data-i="offline"></a><a href="https://github.com/wang-builds/cutword/issues/new" data-i="feedback" target="_blank" rel="noopener noreferrer"></a></div></footer>
 <dialog id="modal" aria-labelledby="dialogTitle">
  <div class="head"><h2 id="dialogTitle"></h2><button class="plain" id="close" aria-label="Close">×</button></div>
  <div id="contents"></div>
@@ -697,6 +697,8 @@ function translate(){
  document.title=t('剪字网页版 · 双语字幕剪辑','CutWord Web · Bilingual transcript cutter');
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(...labels[el.dataset.i]));
  text('lang',t('English','中文'));text('by',t('剪字 · 贺洋','CutWord by Yang He'));
+ text('caseNote',t('听到了“别”，怎么还剪了？ ↗','Discuss a tricky cut ↗'));
+ document.getElementById('caseNote').href=t('https://wang-builds.github.io/portfolio/notes/cut/','https://github.com/wang-builds/cutword/discussions/1');
  $('offline').hidden=location.protocol==='file:';
  $('share').title=t('只复制公开示例地址，不包含你的内容','Only the public demo URL. No personal data.');
  $('seek').setAttribute('aria-label',t('定位原片时间','Seek original timeline'));

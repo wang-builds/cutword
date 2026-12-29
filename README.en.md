@@ -36,11 +36,13 @@ Review retakes and pauses on Apple Silicon with macOS 14 or later. First use may
 
 [**Try the 1.1.1 preview**](https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1) for fewer false retake flags and improved English caption spacing. The preview is ad hoc signed and has no Apple notarization. macOS may block it. [Tests and source instructions](docs/sample/speech.md)
 
+“Don’t cut this part” erased a price in a synthetic Mandarin clip. [Compare both subtitle exports](docs/sample/negation.md#in-english) or [share a line that should survive a cut](https://github.com/wang-builds/cutword/discussions/1). This fix is in the Mac source only. Existing installers are unchanged.
+
 I’m [Yang He](https://github.com/a3152557994-ship-it). In a test speech, CutWord flagged the first of three “We choose to go” lines as a retake. The speaker was building emphasis. All three belonged there.
 
 The preview keeps complete repeated sentences unless it detects a retake cue. That leaves a little more for you to review. [Compare the four cuts with timecodes](docs/sample/speech.md).
 
-[Inspect the Mandarin sample](docs/sample/README.md) · [Discuss a tricky cut](https://github.com/wang-builds/cutword/discussions) · [Hire me for a rough cut](docs/sample/pilot.md)
+[Inspect the Mandarin sample](docs/sample/README.md) · [Discuss a tricky cut](https://github.com/wang-builds/cutword/discussions/1) · [Hire me for a rough cut](docs/sample/pilot.md)
 
 ---
 

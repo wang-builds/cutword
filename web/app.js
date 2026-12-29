@@ -47,6 +47,8 @@ function translate(){
  document.title=t('剪字网页版 · 双语字幕剪辑','CutWord Web · Bilingual transcript cutter');
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(...labels[el.dataset.i]));
  text('lang',t('English','中文'));text('by',t('剪字 · 贺洋','CutWord by Yang He'));
+ text('caseNote',t('听到了“别”，怎么还剪了？ ↗','Discuss a tricky cut ↗'));
+ document.getElementById('caseNote').href=t('https://wang-builds.github.io/portfolio/notes/cut/','https://github.com/wang-builds/cutword/discussions/1');
  $('offline').hidden=location.protocol==='file:';
  $('share').title=t('只复制公开示例地址，不包含你的内容','Only the public demo URL. No personal data.');
  $('seek').setAttribute('aria-label',t('定位原片时间','Seek original timeline'));

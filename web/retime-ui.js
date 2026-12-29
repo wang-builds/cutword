@@ -32,6 +32,7 @@ const labels = {
  guide:['清单从哪里导出？时间对不上怎么办？','Where do I get a keep list? What if captions still drift?'],
  share:['复制公开示例链接','Copy demo link'],
  offline:['保存离线网页 ↓','Save offline copy ↓'],
+ by:['剪字 · 贺洋','CutWord by Yang He'],
  feedback:['用虚构例子反馈问题 ↗','Report an issue with dummy data ↗']
 };
 const errors = {
