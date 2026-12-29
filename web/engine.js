@@ -20,23 +20,30 @@ const Cuts = (() => {
       ':' + two(Math.floor(n / 1000) % 60) + '.' + String(n % 1000).padStart(3, '0');
   }
 
-  function readTime(token, vtt, where) {
+  // Only position and category leave the parser. Never copy a user's line into an error.
+  function problem(kind, line, message) {
+    const err = new Error(message);
+    if (line) Object.assign(err, {captionIssue: kind, captionLine: line});
+    return err;
+  }
+
+  function readTime(token, vtt, where, line) {
     const m = stamp.exec(token);
     if (!m || (vtt ? m[4] !== '.' : !m[1])) {
-      throw new Error(where + ': invalid timestamp. Expected ' +
+      throw problem(vtt ? 'vttClock' : 'srtClock', line, where + ': invalid timestamp. Expected ' +
         (vtt ? '[HH:]MM:SS.mmm.' : 'HH:MM:SS,mmm.') + ' Maximum 99:59:59.999.');
     }
     return ((Number(m[1] || 0) * 60 + Number(m[2])) * 60 + Number(m[3])) * 1000 + Number(m[5]);
   }
 
-  function checkCue(cue, previous, where) {
+  function checkCue(cue, previous, where, line) {
     if (!cue || typeof cue.text !== 'string' || !cue.text.trim()) {
-      throw new Error(where + ': missing subtitle text.');
+      throw problem('emptyCue', line, where + ': missing subtitle text.');
     }
     millis(cue.start, where);
     millis(cue.end, where);
-    if (cue.end <= cue.start) throw new Error(where + ': end must be after start.');
-    if (cue.start < previous) throw new Error(where + ': start times are out of order.');
+    if (cue.end <= cue.start) throw problem('duration', line, where + ': end must be after start.');
+    if (cue.start < previous) throw problem('order', line, where + ': start times are out of order.');
   }
 
   // Import text and timing only. Cue IDs, settings and NOTE comments are not exported.
@@ -44,18 +51,18 @@ const Cuts = (() => {
     if (typeof source !== 'string') throw new TypeError('Line 1: expected UTF-8 subtitle text.');
     const lines = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
     const bad = lines.findIndex(s => /[\0\uFFFD]/.test(s));
-    if (bad !== -1) throw new Error('Line ' + (bad + 1) + ': check UTF-8 encoding.');
+    if (bad !== -1) throw problem('encoding', bad + 1, 'Line ' + (bad + 1) + ': check UTF-8 encoding.');
     const cues = [];
     let i = 0;
     const skipBlanks = () => { while (i < lines.length && blank.test(lines[i])) i++; };
     skipBlanks();
     const vtt = i < lines.length && /^WEBVTT(?:[ \t]|$)/.test(lines[i]);
     if (vtt) {
-      if (lines[i].includes('-->')) throw new Error('Line ' + (i + 1) + ': invalid WebVTT header.');
+      if (lines[i].includes('-->')) throw problem('header', i + 1, 'Line ' + (i + 1) + ': invalid WebVTT header.');
       i++;
       while (i < lines.length && /^(?:Kind|Language):/.test(lines[i]) && !lines[i].includes('-->')) i++;
       if (i < lines.length && !blank.test(lines[i])) {
-        throw new Error('Line ' + (i + 1) + ': expected a blank line after the WebVTT header.');
+        throw problem('headerBlank', i + 1, 'Line ' + (i + 1) + ': expected a blank line after the WebVTT header.');
       }
       skipBlanks();
     }
@@ -63,7 +70,7 @@ const Cuts = (() => {
     while (i < lines.length) {
       if (vtt && /^NOTE(?:[ \t]|$)/.test(lines[i])) {
         while (i < lines.length && !blank.test(lines[i])) {
-          if (lines[i].includes('-->')) throw new Error('Line ' + (i + 1) + ': timing inside a NOTE. Check blank lines.');
+          if (lines[i].includes('-->')) throw problem('note', i + 1, 'Line ' + (i + 1) + ': timing inside a NOTE. Check blank lines.');
           i++;
         }
         skipBlanks();
@@ -72,30 +79,38 @@ const Cuts = (() => {
       const block = i + 1;
       // SRT sequence numbers are optional. VTT identifiers need not be numeric.
       if (vtt ? !lines[i].includes('-->') : /^\d+$/.test(lines[i].trim())) i++;
-      const where = 'Cue ' + (cues.length + 1) + ', line ' + Math.min(i + 1, lines.length);
+      const line = Math.min(i + 1, lines.length);
+      const where = 'Cue ' + (cues.length + 1) + ', line ' + line;
       const m = i < lines.length && timing.exec(lines[i].trim());
-      if (!m) throw new Error(where + ': missing or invalid timing for block at line ' + block + '.');
-      const start = readTime(m[1], vtt, where);
-      const end = readTime(m[2], vtt, where);
+      if (!m) throw problem(vtt ? 'vttRange' : 'srtRange', line, where + ': missing or invalid timing for block at line ' + block + '.');
+      const start = readTime(m[1], vtt, where, line);
+      const end = readTime(m[2], vtt, where, line);
       if (m[3] && m[3].split(/[ \t]+/).some(s => !/^[A-Za-z][\w-]*:[^\s]+$/.test(s) || s.includes('-->'))) {
-        throw new Error(where + ': invalid cue settings.');
+        throw problem('settings', line, where + ': invalid cue settings.');
       }
       const from = ++i;
       while (i < lines.length && !blank.test(lines[i])) {
         if (lines[i].includes('-->')) {
-          throw new Error('Line ' + (i + 1) + ': unexpected timing. Separate cues with a blank line.');
+          const next = timing.exec(lines[i].trim());
+          if (!next || !stamp.test(next[1]) || !stamp.test(next[2])) {
+            throw problem('arrow', i + 1, 'Line ' + (i + 1) + ': the arrow --> is reserved for timing. Check the text or the timestamps.');
+          }
+          if (i === from) throw problem('noBody', i + 1, 'Line ' + (i + 1) + ': add text beneath the previous timing and a blank line before this cue.');
+          const numbered = !vtt && i > from + 1 && /^\d+$/.test(lines[i - 1].trim());
+          const hint = numbered ? ' If line ' + i + ' is the next cue number, insert the blank line above it.' : '';
+          throw problem(numbered ? 'joinedNumber' : 'joined', i + 1, 'Line ' + (i + 1) + ': unexpected timing. Separate cues with a blank line.' + hint);
         }
         if (vtt && /<(?:\d+:)?\d\d:\d\d\.\d+>/.test(lines[i])) {
-          throw new Error('Line ' + (i + 1) + ': inline word timestamps require a plain caption export.');
+          throw problem('karaoke', i + 1, 'Line ' + (i + 1) + ': inline word timestamps require a plain caption export.');
         }
         i++;
       }
       const cue = { start, end, text: lines.slice(from, i).join('\n') };
-      checkCue(cue, cues.length ? cues[cues.length - 1].start : 0, where);
+      checkCue(cue, cues.length ? cues[cues.length - 1].start : 0, where, line);
       cues.push(cue);
       skipBlanks();
     }
-    if (!cues.length) throw new Error('Line 1: no subtitle cues found.');
+    if (!cues.length) throw problem('emptyFile', 1, 'Line 1: no subtitle cues found.');
     return cues;
   }
 

@@ -9,9 +9,32 @@
 3. 用导出的 `keep.csv` 在 LosslessCut 导入原片的保留片段，按顺序合并。也可以按压缩包里的 `README.txt` 用 FFmpeg 重新编码。最后在剪后视频上加载新字幕，检查每个转场。网页只负责预览与导出字幕和剪辑清单。
 4. 下载离线版后可直接打开 HTML。只需分发这一个文件。视频、字幕、剪辑记录留在浏览器内存中，刷新会清空。「复制示例链接」只复制固定网址。支持系统分享的浏览器还可以选「分享公开示例」，内容限于示例网址和固定介绍。请勿在公开反馈中上传私人素材。
 
+## 导入时提示某一行有问题
+
+先看提示指的是哪条字幕轨。直接粘贴的字幕可以点「定位到第几行」，检查光标前后。选了文件的话，在文本编辑器里改好，再选一次。载入失败会保留原来的剪辑。
+
+例如，下面的时间码都正确，但两条字幕挤在了一起。
+
+```srt
+1
+00:00:00,200 --> 00:00:01,500
+请拿好小票。
+2
+00:00:01,500 --> 00:00:03,000
+在二号窗口等我。
+```
+
+第 5 行出现了下一条的时间码。把光标放到第 4 行的编号 `2` 前按一次回车，重新载入。两句时间首尾相接，不用改时间码。如果数字本来就是台词，先确认下一句从哪里开始。
+
 ## Try the ferry edit
 
 Two Chinese cues cover the wrong departure and a false start. The English translation puts the false start and the **correct** departure in a single caption. Open the demo and choose **Replay cut**. Then choose **Export → Review captions**, use the demo edit, and keep the corrected text. The 15-second example becomes 11.5 seconds. The second English cue now reads “Nine a.m. from the north pier.” at 2.300–5.300 seconds. The demo uses an original silent illustration.
+
+## Find an import error
+
+Check which track the message names. With pasted captions, choose **Go to line**. For a file, edit the original in a text editor and select it again. An unsuccessful import leaves the previous edit intact.
+
+In the SRT example above, line 5 starts a new time range. Put the cursor before the cue number `2` on line 4 and press Enter once. The two timestamps can touch. If a number is part of the dialogue, check the boundary before adding a blank line.
 
 ## Files and limits
 
@@ -51,6 +74,7 @@ From the repository root, use Python 3.9+ and Node.js 18+ without installing any
 ```sh
 python3 -IB web/build.py
 node web/engine.test.cjs
+node web/caption-help.test.cjs
 node web/bundle.test.cjs
 node web/exports.test.cjs
 node web/retime.test.cjs

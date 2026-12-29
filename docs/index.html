@@ -137,6 +137,7 @@ select{width:auto}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;padding:13px;font-size:13px;user-select:all}
 #warning,#banner{padding:12px 18px;color:#94313b;background:#fff0f1;font-size:14px;overflow-wrap:anywhere}
 #warning{position:sticky;bottom:0}
+#warning .jump-line{background:none;color:inherit;padding:6px 3px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
 #banner{margin-bottom:15px}
 #contents .review{background:#f5f5fb;border-radius:9px;padding:10px;margin:12px 0}
 .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
@@ -326,23 +327,30 @@ const Cuts = (() => {
       ':' + two(Math.floor(n / 1000) % 60) + '.' + String(n % 1000).padStart(3, '0');
   }
 
-  function readTime(token, vtt, where) {
+  // Only position and category leave the parser. Never copy a user's line into an error.
+  function problem(kind, line, message) {
+    const err = new Error(message);
+    if (line) Object.assign(err, {captionIssue: kind, captionLine: line});
+    return err;
+  }
+
+  function readTime(token, vtt, where, line) {
     const m = stamp.exec(token);
     if (!m || (vtt ? m[4] !== '.' : !m[1])) {
-      throw new Error(where + ': invalid timestamp. Expected ' +
+      throw problem(vtt ? 'vttClock' : 'srtClock', line, where + ': invalid timestamp. Expected ' +
         (vtt ? '[HH:]MM:SS.mmm.' : 'HH:MM:SS,mmm.') + ' Maximum 99:59:59.999.');
     }
     return ((Number(m[1] || 0) * 60 + Number(m[2])) * 60 + Number(m[3])) * 1000 + Number(m[5]);
   }
 
-  function checkCue(cue, previous, where) {
+  function checkCue(cue, previous, where, line) {
     if (!cue || typeof cue.text !== 'string' || !cue.text.trim()) {
-      throw new Error(where + ': missing subtitle text.');
+      throw problem('emptyCue', line, where + ': missing subtitle text.');
     }
     millis(cue.start, where);
     millis(cue.end, where);
-    if (cue.end <= cue.start) throw new Error(where + ': end must be after start.');
-    if (cue.start < previous) throw new Error(where + ': start times are out of order.');
+    if (cue.end <= cue.start) throw problem('duration', line, where + ': end must be after start.');
+    if (cue.start < previous) throw problem('order', line, where + ': start times are out of order.');
   }
 
   // Import text and timing only. Cue IDs, settings and NOTE comments are not exported.
@@ -350,18 +358,18 @@ const Cuts = (() => {
     if (typeof source !== 'string') throw new TypeError('Line 1: expected UTF-8 subtitle text.');
     const lines = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
     const bad = lines.findIndex(s => /[\0\uFFFD]/.test(s));
-    if (bad !== -1) throw new Error('Line ' + (bad + 1) + ': check UTF-8 encoding.');
+    if (bad !== -1) throw problem('encoding', bad + 1, 'Line ' + (bad + 1) + ': check UTF-8 encoding.');
     const cues = [];
     let i = 0;
     const skipBlanks = () => { while (i < lines.length && blank.test(lines[i])) i++; };
     skipBlanks();
     const vtt = i < lines.length && /^WEBVTT(?:[ \t]|$)/.test(lines[i]);
     if (vtt) {
-      if (lines[i].includes('-->')) throw new Error('Line ' + (i + 1) + ': invalid WebVTT header.');
+      if (lines[i].includes('-->')) throw problem('header', i + 1, 'Line ' + (i + 1) + ': invalid WebVTT header.');
       i++;
       while (i < lines.length && /^(?:Kind|Language):/.test(lines[i]) && !lines[i].includes('-->')) i++;
       if (i < lines.length && !blank.test(lines[i])) {
-        throw new Error('Line ' + (i + 1) + ': expected a blank line after the WebVTT header.');
+        throw problem('headerBlank', i + 1, 'Line ' + (i + 1) + ': expected a blank line after the WebVTT header.');
       }
       skipBlanks();
     }
@@ -369,7 +377,7 @@ const Cuts = (() => {
     while (i < lines.length) {
       if (vtt && /^NOTE(?:[ \t]|$)/.test(lines[i])) {
         while (i < lines.length && !blank.test(lines[i])) {
-          if (lines[i].includes('-->')) throw new Error('Line ' + (i + 1) + ': timing inside a NOTE. Check blank lines.');
+          if (lines[i].includes('-->')) throw problem('note', i + 1, 'Line ' + (i + 1) + ': timing inside a NOTE. Check blank lines.');
           i++;
         }
         skipBlanks();
@@ -378,30 +386,38 @@ const Cuts = (() => {
       const block = i + 1;
       // SRT sequence numbers are optional. VTT identifiers need not be numeric.
       if (vtt ? !lines[i].includes('-->') : /^\d+$/.test(lines[i].trim())) i++;
-      const where = 'Cue ' + (cues.length + 1) + ', line ' + Math.min(i + 1, lines.length);
+      const line = Math.min(i + 1, lines.length);
+      const where = 'Cue ' + (cues.length + 1) + ', line ' + line;
       const m = i < lines.length && timing.exec(lines[i].trim());
-      if (!m) throw new Error(where + ': missing or invalid timing for block at line ' + block + '.');
-      const start = readTime(m[1], vtt, where);
-      const end = readTime(m[2], vtt, where);
+      if (!m) throw problem(vtt ? 'vttRange' : 'srtRange', line, where + ': missing or invalid timing for block at line ' + block + '.');
+      const start = readTime(m[1], vtt, where, line);
+      const end = readTime(m[2], vtt, where, line);
       if (m[3] && m[3].split(/[ \t]+/).some(s => !/^[A-Za-z][\w-]*:[^\s]+$/.test(s) || s.includes('-->'))) {
-        throw new Error(where + ': invalid cue settings.');
+        throw problem('settings', line, where + ': invalid cue settings.');
       }
       const from = ++i;
       while (i < lines.length && !blank.test(lines[i])) {
         if (lines[i].includes('-->')) {
-          throw new Error('Line ' + (i + 1) + ': unexpected timing. Separate cues with a blank line.');
+          const next = timing.exec(lines[i].trim());
+          if (!next || !stamp.test(next[1]) || !stamp.test(next[2])) {
+            throw problem('arrow', i + 1, 'Line ' + (i + 1) + ': the arrow --> is reserved for timing. Check the text or the timestamps.');
+          }
+          if (i === from) throw problem('noBody', i + 1, 'Line ' + (i + 1) + ': add text beneath the previous timing and a blank line before this cue.');
+          const numbered = !vtt && i > from + 1 && /^\d+$/.test(lines[i - 1].trim());
+          const hint = numbered ? ' If line ' + i + ' is the next cue number, insert the blank line above it.' : '';
+          throw problem(numbered ? 'joinedNumber' : 'joined', i + 1, 'Line ' + (i + 1) + ': unexpected timing. Separate cues with a blank line.' + hint);
         }
         if (vtt && /<(?:\d+:)?\d\d:\d\d\.\d+>/.test(lines[i])) {
-          throw new Error('Line ' + (i + 1) + ': inline word timestamps require a plain caption export.');
+          throw problem('karaoke', i + 1, 'Line ' + (i + 1) + ': inline word timestamps require a plain caption export.');
         }
         i++;
       }
       const cue = { start, end, text: lines.slice(from, i).join('\n') };
-      checkCue(cue, cues.length ? cues[cues.length - 1].start : 0, where);
+      checkCue(cue, cues.length ? cues[cues.length - 1].start : 0, where, line);
       cues.push(cue);
       skipBlanks();
     }
-    if (!cues.length) throw new Error('Line 1: no subtitle cues found.');
+    if (!cues.length) throw problem('emptyFile', 1, 'Line 1: no subtitle cues found.');
     return cues;
   }
 
@@ -492,6 +508,116 @@ const Cuts = (() => {
   return Object.freeze({ parse, plan, serialize, time });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = Cuts;
+
+;
+'use strict';
+// Shared by both standalone editors. No subtitle, path or file name in an alert.
+const CaptionHelp = (() => {
+  function forTrack(error, prefix, english, fieldId) {
+    const line = error.captionLine;
+    if (!line) return new Error(prefix + error.message);
+    const hints = {
+      encoding: '有无法识别的字符。请把字幕另存为 UTF-8。',
+      header: '请把 WEBVTT 文件头单独放在一行。',
+      headerBlank: '请在 WEBVTT 文件头和第一条字幕之间留一个空行。',
+      note: '注释里出现了时间码。请检查 NOTE 和下一条字幕之间的空行。',
+      vttRange: '缺少有效的时间段。示例 00:00.000 --> 00:01.500',
+      srtRange: '缺少有效的时间段。示例 00:00:00,000 --> 00:00:01,500',
+      srtClock: '检查小时、分、秒和三位毫秒。示例 00:00:01,500',
+      vttClock: '毫秒前用小数点，保留三位。示例 00:01.500',
+      settings: '时间码后有无法识别的设置。请核对这一行，或导出基础字幕。',
+      karaoke: '正文里有逐字时间码。请先导出普通字幕。',
+      arrow: '正文里的 --> 会被当作时间标记。请核对时间码，正文可改用 →。',
+      noBody: '两行时间码之间没有正文。请补上上一条的文字和空行。',
+      joinedNumber: '又出现了时间码。如果第 ' + (line - 1) + ' 行是下一条的编号，请在编号前补一行空白。',
+      joined: '又出现了时间码。请在两条字幕之间留一个空行。有编号时，空行放在编号前。',
+      emptyCue: '时间码下面缺少字幕正文。请补上文字或检查空行位置。',
+      order: '起点早于前一条字幕。请检查开始时间和字幕顺序。',
+      duration: '结束时间必须晚于开始时间。',
+      emptyFile: '没有读到字幕。请检查文件里是否有时间码和正文。'
+    };
+    const hint = hints[error.captionIssue];
+    const message = !english && hint ? '第 ' + line + ' 行附近，' + hint : error.message;
+    const out = new Error(prefix + message);
+    if (fieldId) {
+      out.pasteId = fieldId;
+      out.jumpLine = error.captionIssue === 'joinedNumber' ? line - 1 : line;
+    } else {
+      out.message += english ? ' Edit the file and choose it again.' : ' 请修改文件后重新选择。';
+    }
+    return out;
+  }
+
+  // Textareas normalize CRLF and CR to LF. A line can be empty or contain emoji.
+  function offset(text, line) {
+    let start = 0;
+    for (let i = 1; i < line; ++i) {
+      const end = text.indexOf('\n', start);
+      if (end === -1) return text.length;
+      start = end + 1;
+    }
+    return start;
+  }
+
+  // WebKit can focus the right offset while displaying the top of the textarea.
+  // Measure wrapped lines at the same width without touching selection or undo history.
+  function reveal(area, at) {
+    if (area.scrollHeight <= area.clientHeight) return;
+    const probe = area.cloneNode(false);
+    probe.removeAttribute('id');
+    probe.removeAttribute('name');
+    probe.tabIndex = -1;
+    probe.setAttribute('aria-hidden', 'true');
+    Object.assign(probe.style, {
+      position:'absolute', visibility:'hidden', pointerEvents:'none',
+      boxSizing:'border-box', width:area.clientWidth + 'px', border:'0',
+      overflow:'hidden', minHeight:'0', height:'0', margin:'0'
+    });
+    area.after(probe);
+    try {
+      probe.value = 'x';
+      const one = probe.scrollHeight;
+      probe.value = area.value.slice(0, at) + 'x';
+      const lineTop = probe.scrollHeight - one;
+      area.scrollTop = Math.max(0, lineTop - Math.max(0, (area.clientHeight - one) / 2));
+    } finally {
+      probe.remove();
+    }
+  }
+
+  function locate(alert, error, english) {
+    const line = error.jumpLine;
+    if (!line) return;
+    const area = document.getElementById(error.pasteId);
+    if (!area) return;
+    const jump = document.createElement('button');
+    jump.type = 'button';
+    jump.className = 'jump-line';
+    jump.textContent = english ? 'Go to line ' + line : '定位到第 ' + line + ' 行';
+    jump.onclick = () => {
+      const panel = area.closest('details');
+      if (panel) panel.open = true;
+      const at = offset(area.value, line);
+      area.setSelectionRange(at, at);
+      area.focus({preventScroll:true});
+      reveal(area, at);
+      area.scrollIntoView({block:'center'});
+    };
+    alert.append(' ', jump);
+  }
+
+  // A fresh edit can invalidate both the line number and the hint.
+  function clearOnEdit(dialog, alert) {
+    dialog.addEventListener('input', () => {
+      if (!alert.querySelector('.jump-line')) return;
+      alert.replaceChildren();
+      alert.hidden = true;
+    });
+  }
+
+  return Object.freeze({forTrack, offset, locate, clearOnEdit});
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CaptionHelp;
 
 ;
 const CutFiles = (() => {
@@ -989,6 +1115,7 @@ window.addEventListener('keydown',e=>{
 });
 
 ;
+CaptionHelp.clearOnEdit(modal, $('warning'));
 function showImport(){
  openDialog(t('开始新的剪辑','Start a new edit'),`
  <p>${t('主字幕必填，其他文件可选。导入成功后替换当前内容，文件仅在本页读取。','Only the main captions are required. Loading replaces the current edit. Files are read locally.')}</p>
@@ -1021,9 +1148,8 @@ async function readTrack(file,pasted,n){
    try{source=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}
    catch{throw Error(t('无法读取，请另存为 UTF-8 编码。','Cannot read this file. Save as UTF-8.'))}
   }
-  if(source.includes('\0'))throw Error(t('请另存为 UTF-8。','Save as UTF-8.'));
   return Cuts.parse(source);
- }catch(err){throw Error(t('第 '+n+' 轨：','Track '+n+': ')+err.message)}
+ }catch(err){throw CaptionHelp.forTrack(err,t('第 '+n+' 轨 · ','Track '+n+': '),en,file?null:'p'+n)}
 }
 function inspect(url){
  return new Promise((ok,no)=>{
@@ -1062,7 +1188,12 @@ async function loadFiles(){
    Cuts.plan(a,b,next.cuts,duration);
    resetProject(next);url='';modal.close();
    if(next.estimated)banner(t('未提供原片长度，预览止于最后一条字幕。导出剪辑清单前可在导出窗口补填秒数。','Preview ends with the last caption. Enter full duration in Export to include the cut list.'));
- }catch(e){if(id===loadId)warning(e.message)}
+ }catch(e){
+  if(id===loadId&&modal.open){
+   warning(e.message);
+   CaptionHelp.locate($('warning'),e,en);
+  }
+ }
  finally{
   if(url)URL.revokeObjectURL(url);
   if($('load')&&id===loadId)$('load').disabled=false;

@@ -28,6 +28,8 @@ The web editor exports retimed subtitles and a cut list for LosslessCut or FFmpe
 
 In the demo, choose **Keep text** and **Download ZIP**. The sample includes a suggested edit. With your own material you decide which words remain. Use [the actual kept ranges in seconds](web/README.md#use-a-keep-list) for straight cuts at normal speed and verify the joins before delivery.
 
+If a pasted track fails to load, choose **Go to line** to inspect the problem. [See an SRT with correct timestamps and a missing blank line](web/README.md#find-an-import-error).
+
 ## Native Mac app
 
 Review retakes and pauses on Apple Silicon with macOS 14 or later. First use may require downloading a system speech model.

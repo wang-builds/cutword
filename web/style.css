@@ -111,6 +111,7 @@ select{width:auto}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fb;padding:13px;font-size:13px;user-select:all}
 #warning,#banner{padding:12px 18px;color:#94313b;background:#fff0f1;font-size:14px;overflow-wrap:anywhere}
 #warning{position:sticky;bottom:0}
+#warning .jump-line{background:none;color:inherit;padding:6px 3px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
 #banner{margin-bottom:15px}
 #contents .review{background:#f5f5fb;border-radius:9px;padding:10px;margin:12px 0}
 .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}

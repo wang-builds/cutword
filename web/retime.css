@@ -11,6 +11,7 @@ button:hover:not(:disabled){background:#2e29b8}
 button:disabled{cursor:not-allowed;opacity:.47}
 button.plain{background:transparent;color:var(--muted);padding:6px 8px}
 button.plain:hover:not(:disabled){background:#ebecf2;color:var(--ink)}
+#warning .jump-line{background:none;color:inherit;padding:6px 3px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
 button.soft{background:var(--soft);color:var(--blue)}
 button.soft:hover:not(:disabled){background:#dedcfc}
 button.text,.pick{color:var(--blue);font-weight:590;background:none;padding:2px;min-height:32px;font-size:14px}

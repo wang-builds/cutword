@@ -514,6 +514,7 @@ movie.addEventListener('error',()=>{
 
 // Parse an entire batch before replacing the current work. Closing the dialog
 // invalidates any reads still in progress.
+CaptionHelp.clearOnEdit(dialog, $('warning'));
 function importDialog() {
   const container=dialogOpen(t('导入清单和字幕','Load keep list and captions'));
   container.append(node('p',t('清单和两份字幕必须都使用原片的时间。只需要一轨也可以。','Use the original timeline for your list and both tracks. One track is fine.')));
@@ -567,7 +568,7 @@ function importDialog() {
         }
         if(!i)return s;
         try{return Cuts.parse(s);}
-        catch(err){throw Error(title+' · '+err.message);}
+        catch(err){throw CaptionHelp.forTrack(err,title+' · ',en,file?null:name+'Text');}
       }));
       if(id!==version||!dialog.open)return;
       const p=build(csv,b.length?[a,b]:[a]);
@@ -580,6 +581,7 @@ function importDialog() {
       if (id===version) {
         const row=err.row?t('清单第 '+err.row+' 行 · ','CSV line '+err.row+' · '):'';
         say('warning',row+(errors[err.code]?t(...errors[err.code]):err.message));
+        CaptionHelp.locate($('warning'),err,en);
         $('warning').scrollIntoView({block:'nearest'});
       }
     } finally {

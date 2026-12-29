@@ -1,3 +1,4 @@
+CaptionHelp.clearOnEdit(modal, $('warning'));
 function showImport(){
  openDialog(t('开始新的剪辑','Start a new edit'),`
  <p>${t('主字幕必填，其他文件可选。导入成功后替换当前内容，文件仅在本页读取。','Only the main captions are required. Loading replaces the current edit. Files are read locally.')}</p>
@@ -30,9 +31,8 @@ async function readTrack(file,pasted,n){
    try{source=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}
    catch{throw Error(t('无法读取，请另存为 UTF-8 编码。','Cannot read this file. Save as UTF-8.'))}
   }
-  if(source.includes('\0'))throw Error(t('请另存为 UTF-8。','Save as UTF-8.'));
   return Cuts.parse(source);
- }catch(err){throw Error(t('第 '+n+' 轨：','Track '+n+': ')+err.message)}
+ }catch(err){throw CaptionHelp.forTrack(err,t('第 '+n+' 轨 · ','Track '+n+': '),en,file?null:'p'+n)}
 }
 function inspect(url){
  return new Promise((ok,no)=>{
@@ -71,7 +71,12 @@ async function loadFiles(){
    Cuts.plan(a,b,next.cuts,duration);
    resetProject(next);url='';modal.close();
    if(next.estimated)banner(t('未提供原片长度，预览止于最后一条字幕。导出剪辑清单前可在导出窗口补填秒数。','Preview ends with the last caption. Enter full duration in Export to include the cut list.'));
- }catch(e){if(id===loadId)warning(e.message)}
+ }catch(e){
+  if(id===loadId&&modal.open){
+   warning(e.message);
+   CaptionHelp.locate($('warning'),e,en);
+  }
+ }
  finally{
   if(url)URL.revokeObjectURL(url);
   if($('load')&&id===loadId)$('load').disabled=false;
