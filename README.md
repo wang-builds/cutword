@@ -151,7 +151,7 @@ CutWord (Pure Swift 6.2 · Zero External Dependencies)
 - **交付**　按约定提供粗剪 MP4 和 SRT，标出需人工确认的词句。若要接入现有软件，先核对软件与版本。
 - **验收**　对照保留清单，检查字幕首尾和剪切点，再由剪辑师在指定软件中试导入。批量处理和系统集成另行确认。
 
-[a3152557994@gmail.com](mailto:a3152557994@gmail.com?subject=CutWord%20口播试剪) · 先说说哪一步最费时间，不用先发视频。[看一条试剪会交付什么](docs/sample/pilot.md)
+[yanghe.work@outlook.com](mailto:yanghe.work@outlook.com?subject=CutWord%20口播试剪) · 先说说哪一步最费时间，不用先发视频。[看一条试剪会交付什么](docs/sample/pilot.md)
 
 ---
 
